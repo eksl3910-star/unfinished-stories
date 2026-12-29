@@ -52,6 +52,37 @@ npx wrangler dev --port 8790 --test-scheduled
 - **시즌1·2**: `season1-2/dist/story*.js`(시즌1)와 `s2-*.js`(시즌2)의 자리표시를 바꿉니다. 장면은 `STORY_NODES`에 `{conv, at, lines, choices:[{t, r, fx, next}]}` 모양으로 들어 있습니다.
 - 번역은 화면 문구만 남아 있습니다. 자기 대본의 번역은 `i18n-*.js`에 더하세요.
 
+## 배포: Cloudflare를 이용하세요
+
+**배포는 꼭 [Cloudflare Workers](https://workers.cloudflare.com/)를 이용하세요.** 서버, 저장(D1), 알림(Queues)이 Cloudflare 기능에 맞춰져 있어, 정적 파일만 다른 곳에 올리면 가입·저장·알림이 동작하지 않습니다.
+
+시즌3만 배포하는 순서입니다. 먼저 `wrangler.jsonc`에서 `"services"` 줄을 지웁니다.
+
+```sh
+cd season3
+npx wrangler login
+npx wrangler d1 create calculator-s3                          # 나온 database_id를 wrangler.jsonc에 적기
+npx wrangler d1 migrations apply calculator-s3 --remote
+npx wrangler queues create calculator-s3-push
+npx wrangler deploy
+npx wrangler secret put VAPID_PUBLIC_KEY                      # .dev.vars에 만들어진 값
+npx wrangler secret put VAPID_PRIVATE_JWK
+```
+
+`wrangler.jsonc`의 `VAPID_SUBJECT`를 배포된 주소로 바꾸고 `npx wrangler deploy`를 한 번 더 실행한 뒤 `https://<배포된 주소>/calendar/`를 엽니다. `DEV_OPEN`은 로컬 전용이므로 배포에 넣지 마세요.
+
+### 요금제 (2026-12-30 기준)
+
+| | 무료 (Workers Free) | 유료 (Workers Paid) |
+|---|---|---|
+| 요금 | 0원 | 계정당 월 최소 5달러 |
+| Worker 요청 | 하루 10만 | 월 1,000만 포함, 초과 100만당 0.30달러 |
+| 요청당 CPU 시간 | 10ms | 기본 30초 |
+| D1 읽기 / 쓰기 | 하루 500만 / 10만 행 | 월 250억 / 5,000만 행 포함 |
+| Queues | 하루 1만 작업 | 월 100만 작업 포함 |
+
+혼자 시험할 때는 무료, 공개할 때는 유료를 권합니다. 시즌3의 가입과 로그인은 암호 해시(PBKDF2 6만 회) 때문에 무료의 CPU 10ms를 넘겨 실패할 수 있습니다. 유료로 바꾼 뒤에는 다시 배포해야 늘어난 CPU 한도가 적용됩니다. 초과 요금은 대시보드의 Billing → Spend Management에서 한도를 정해 줄일 수 있습니다. 최신 금액은 [공식 요금표](https://developers.cloudflare.com/workers/platform/pricing/)를 확인하세요.
+
 ## 배포할 때 바꿀 것
 
 1. `wrangler.jsonc`의 `database_id`: `npx wrangler d1 create <이름>`으로 만든 값
