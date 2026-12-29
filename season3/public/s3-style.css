@@ -1,0 +1,304 @@
+#s3-root {
+  --bg: #000;
+  --fg: #fff;
+  --muted: #8e8e93;
+  --card: #1c1c1e;
+  --card2: #2c2c2e;
+  --line: #38383a;
+  --accent: #ff9f0a;
+  --blue: #0a84ff;
+  --kakao: #fee500;
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+}
+#s3-root * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+#s3-root [hidden] { display: none !important; } /* .ov·.banner 의 display 가 hidden 속성을 덮지 않게 */
+:where(#s3-root) button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+/* 개통 화면은 흰 화면이라 시즌2 시작 화면처럼 흰 칸에 검은 글씨 */
+#s3-root .onb-type input { background: #fff; color: #111; }
+:where(#s3-root) :where(input, select, textarea) { font: inherit; color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; width: 100%; -webkit-user-select: text; user-select: text; }
+#s3-root { position: absolute; inset: 0; z-index: 9000; overflow: hidden; background: var(--bg); color: var(--fg); font: 16px/1.45 var(--font); letter-spacing: -0.2px; -webkit-user-select: none; user-select: none; }
+#s3-root:empty { display: none; }
+#s3-root.full { position: fixed; }
+
+#s3-root .btn { display: block; width: 100%; padding: 15px; margin-top: 12px; border-radius: 14px; background: var(--fg); color: #000; font-weight: 600; text-align: center; text-decoration: none; }
+#s3-root .btn:disabled { opacity: 0.35; }
+#s3-root .btn.ghost { background: var(--card); color: var(--fg); }
+#s3-root .btn[hidden] { display: none; }
+
+/* 개통 안내 / 개통 */
+#s3-root .install, #s3-root .setup { padding: calc(var(--safe-t) + 56px) 28px calc(var(--safe-b) + 28px); height: 100%; overflow-y: auto; }
+#s3-root .install-icon { width: 72px; height: 72px; border-radius: 16px; }
+/* '설치' 버튼은 브라우저가 설치 창을 줄 때만(.can). 그때는 손으로 하는 순서를 숨긴다 */
+#s3-root .install:not(.can) #install-btn, #s3-root .install.can .steps { display: none; }
+#s3-root .install h1, #s3-root .setup h1 { font-size: 28px; margin: 18px 0 6px; }
+#s3-root .sub { color: var(--muted); margin: 0 0 24px; }
+#s3-root .lead { font-size: 18px; font-weight: 600; }
+#s3-root .steps { padding-left: 20px; color: #d1d1d6; }
+#s3-root .steps li { margin: 10px 0; }
+#s3-root .setup label { display: block; margin: 16px 0 6px; color: var(--muted); font-size: 14px; }
+#s3-root .setup label input, #s3-root .setup label .row { margin-top: 6px; }
+#s3-root .setup .row { display: flex; gap: 8px; }
+#s3-root .hint { color: var(--muted); font-size: 13px; }
+#s3-root .notice { padding-left: 18px; color: #d1d1d6; font-size: 15px; }
+#s3-root .notice li { margin: 8px 0; }
+#s3-root .msg { color: #ff6961; font-size: 14px; min-height: 1em; }
+#s3-root .code { font-size: 44px; font-weight: 300; letter-spacing: 4px; margin: 24px 0; }
+#s3-root .code b { color: var(--accent); font-weight: 400; }
+
+/* 계산기 */
+#s3-root .calc { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 16px calc(var(--safe-b) + 24px); }
+#s3-root .calc-display { text-align: right; padding: 0 10px 12px; font-size: 84px; font-weight: 300; line-height: 1; overflow: hidden; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#s3-root .calc-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+#s3-root .calc-keys button { aspect-ratio: 1; border-radius: 50%; background: #333; font-size: 34px; transition: filter .1s; }
+#s3-root .calc-keys button:active { filter: brightness(1.5); }
+#s3-root .calc-keys .fn { background: #a5a5a5; color: #000; font-size: 28px; }
+#s3-root .calc-keys .op { background: var(--accent); font-size: 40px; }
+#s3-root .calc-keys .zero { grid-column: span 2; aspect-ratio: auto; border-radius: 999px; text-align: left; padding-left: 32px; }
+
+#s3-root .shake { animation: s3-shake .4s; }
+@keyframes s3-shake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+/* 붙임: 사진·위치·메모 */
+#s3-root .b.att { padding: 0; background: none; }
+#s3-root .b.att .from { display: block; margin: 0 0 3px 4px; }
+#s3-root .att-img { display: block; width: 190px; aspect-ratio: 3 / 4; object-fit: cover; object-position: top; border-radius: 18px; }
+#s3-root .att-card { display: block; width: 210px; border-radius: 18px; overflow: hidden; background: #29292e; color: #fff; }
+#s3-root .att-card b { display: block; padding: 10px 14px 11px; font-size: 15px; font-weight: 600; }
+#s3-root .att-map { display: grid; place-items: center; height: 110px; background: linear-gradient(62deg, transparent 46%, #4a4a50 46% 54%, transparent 54%), linear-gradient(-28deg, transparent 47%, #55555c 47% 55%, transparent 55%), #35353a; }
+#s3-root .att-map svg { width: 34px; height: 34px; }
+#s3-root .att-card.memo { display: flex; align-items: center; padding-left: 12px; }
+#s3-root .ov { position: absolute; inset: 0; z-index: 30; display: grid; place-items: center; padding: 24px; background: rgba(0, 0, 0, .78); }
+#s3-root .ov.black { background: #000; }
+#s3-root .ov.dim { background: rgba(0, 0, 0, .55); }
+#s3-root .ov.warn { background: rgba(20, 0, 0, .86); }
+#s3-root .ov.fade { animation: s3-fadein 1.2s; }
+@keyframes s3-fadein { from { opacity: 0; } }
+#s3-root .card { text-align: center; display: flex; flex-direction: column; gap: 8px; }
+#s3-root .card b { font-size: 20px; font-weight: 500; }
+#s3-root .card small { color: var(--muted); }
+#s3-root .card.ending b { font-size: 22px; font-weight: 600; }
+#s3-root .teaser { width: 100%; text-align: center; }
+#s3-root .peek, #s3-root .flash, #s3-root .tool, #s3-root .profile, #s3-root .ipad, #s3-root .flipcard { width: 100%; max-width: 360px; background: rgba(30, 30, 32, .92); backdrop-filter: blur(24px); border-radius: 30px; padding: 22px; display: flex; flex-direction: column; gap: 8px; text-align: center; }
+#s3-root .peek small, #s3-root .tool small, #s3-root .flash small, #s3-root .ipad small { color: var(--muted); }
+#s3-root .flash p { margin: 0; white-space: pre-line; font-size: 14px; color: #d1d1d6; text-align: left; }
+#s3-root .profile { align-items: center; }
+#s3-root .profile .music { color: #d1d1d6; font-size: 14px; }
+#s3-root .flipcard b { font-size: 20px; }
+#s3-root .flipcard i { font-style: normal; font-size: 48px; font-weight: 200; }
+#s3-root .flipcard small { color: var(--muted); }
+#s3-root .ipad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 12px; margin: 14px 0 10px; min-height: 178px; align-content: start; }
+#s3-root .ipad-grid button { padding: 0; background: none; font-size: 12px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+#s3-root .ipad-grid .ic { width: 58px; height: 58px; border-radius: 24%; object-fit: cover; }
+#s3-root .ipad-music { grid-column: 1 / -1; text-align: left; display: flex; flex-direction: column; gap: 6px; }
+#s3-root .ipad-nav { display: flex; justify-content: center; align-items: center; gap: 18px; color: var(--muted); }
+#s3-root .ipad-nav button { font-size: 24px; padding: 0 10px; }
+#s3-root .ipad-nav button:disabled { opacity: .25; }
+
+/* 개발용 */
+.s3-devbar { position: fixed; right: 6px; top: 50%; z-index: 99; display: flex; flex-direction: column; gap: 4px; }
+.s3-devbar button { padding: 6px 8px; border-radius: 8px; background: rgba(255, 159, 10, .25); color: #ff9f0a; font-size: 11px; }
+.s3-devbar button.on { background: #ff9f0a; color: #000; }
+
+/* 세컨폰을 닫아도 이야기는 계속 돈다: 화면만 숨긴다 */
+#s3-root.away { display: none; }
+/* 세컨폰을 보는 중에도 메인폰 알림(카톡 등)이 위에 뜬다 */
+#flood-banner { z-index: 9500 !important; }
+
+/* 설치한 앱(터치폰): 게임 속 홈 바는 그리지 않는다 — 진짜 홈 바와 겹쳐 쓸어 올리다 앱이 닫히므로. 그 자리를 톡 누르면 홈(s3-app.js) */
+html.s3-tapbar .home-indicator span, html.s3-tapbar #s3-root .home-bar span, html.s3-tapbar #s3-cal .c-homebar { opacity: 0 !important; }
+
+/* 설치한 앱: 숨긴 세컨폰 홈 바는 톡으로 누르므로, 누를 수 있는 자리를 화면 아래 가장자리 넓게 */
+html.s3-tapbar #s3-root .home-bar { left: 12% !important; width: 76% !important; height: 32px !important; }
+/* 인스타 아래 바가 홈으로 나가는 자리와 겹쳐, 바를 누르면 앱이 나가졌다 → 바를 그 자리 위로(2026-12-24) */
+html.s3-tapbar .ig-dock { bottom: 44px !important; }
+
+/* 세컨폰을 닫아 둔 동안 뜨는 내레이션·도구·폰 엎기: 세컨폰 화면은 숨기고 오버레이만 메인폰 위에 (engine.js surface) */
+#s3-root.ovonly { background: transparent; pointer-events: none; }
+#s3-root.ovonly .ph { background: transparent; }
+#s3-root.ovonly .ph > .wallpaper { visibility: hidden !important; } /* 메인폰 위에 화면만 얹을 때 세컨폰 배경 그림이 비치지 않게 */
+#s3-root.ovonly .ph > :not(.ov) { visibility: hidden; }
+#s3-root.ovonly .ov { pointer-events: auto; }
+/* 내레이션(같은 자리에서 일어나는 일) */
+#s3-root .narr { max-width: 300px; text-align: center; }
+#s3-root .narr p { margin: 0; font-size: 16px; line-height: 1.7; color: #f2f2f7; letter-spacing: -0.3px; white-space: pre-line; }
+#s3-root .tool p { margin: 2px 0 10px; color: var(--muted); font-size: 14px; line-height: 1.55; white-space: pre-line; }
+#s3-root .ipad-grid button { position: relative; }
+#s3-root .ipad-grid .badge { position: absolute; top: -6px; right: calc(50% - 36px); min-width: 18px; height: 18px; border-radius: 9px; background: #ff3b30; color: #fff; font: 600 11px/18px var(--font); font-style: normal; text-align: center; padding: 0 5px; }
+#s3-root .b small.from { display: block; font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+
+/* 연출 이미지(public/s3img) */
+#s3-root .ov .nbg { position: absolute; inset: 0; background: center / cover no-repeat; filter: brightness(.38) saturate(.8); animation: nbgIn 1.2s ease-out both; }
+@keyframes nbgIn { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
+#s3-root .ov .narr { position: relative; }
+#s3-root .pgrid figure.has-img { position: relative; padding: 0; overflow: hidden; cursor: pointer; }
+#s3-root .pgrid figure .pimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#s3-root .pgrid figure.has-img span { display: none; }
+#s3-root .pview { display: grid; gap: 10px; justify-items: center; max-width: 100%; }
+#s3-root .pview .pbig { max-width: 100%; max-height: 78vh; display: block; }
+#s3-root .pview small { color: var(--muted); font-size: 12px; }
+#s3-root .pview.shot .pbig { animation: shot .5s ease-out; }
+@keyframes shot { from { filter: brightness(2.2); } to { filter: none; } }
+#s3-root .tool .timg { width: 100%; max-height: 38vh; object-fit: cover; border-radius: 10px; margin: 6px 0; }
+#s3-root .xfeed .ximg { width: 100%; border-radius: 14px; margin: 6px 0; display: block; }
+#s3-root .ov .nbg + .narr p { text-shadow: 0 1px 10px rgba(0,0,0,.85); }
+
+/* 손으로 문지르는 AI 지우개 */
+#s3-root .eraser { width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 12px; align-items: center; }
+#s3-root .eraser .ehead { display: grid; gap: 2px; text-align: center; color: #f2f2f7; }
+#s3-root .eraser .ehead small { color: var(--muted); }
+#s3-root .estage { position: relative; width: min(100%, calc(58vh * .75)); aspect-ratio: 3 / 4; border-radius: 12px; overflow: hidden; background: #111; touch-action: none; user-select: none; }
+#s3-root .estage .eimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; transition: filter .6s; }
+#s3-root .estage .ecv { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; transition: opacity .5s; }
+#s3-root .estage.busy .ecv { animation: eglow 1s ease-in-out infinite alternate; }
+#s3-root .estage.busy .eimg { filter: brightness(.8); }
+#s3-root .estage.done .ecv { opacity: 0; }
+#s3-root .estage.done .eimg { animation: shot .6s ease-out; }
+@keyframes eglow { from { opacity: .45; } to { opacity: 1; } }
+#s3-root .escan { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, transparent 0%, rgba(160,200,255,.0) 40%, rgba(160,200,255,.35) 50%, rgba(160,200,255,0) 60%, transparent 100%); background-size: 100% 220%; animation: escan 1.4s linear infinite; mix-blend-mode: screen; }
+@keyframes escan { from { background-position: 0 120%; } to { background-position: 0 -120%; } }
+#s3-root .eprog { position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 12px 14px; border-radius: 14px; background: rgba(20,20,22,.78); backdrop-filter: blur(14px); display: grid; grid-template-columns: 1fr auto; gap: 8px 10px; align-items: center; color: #f2f2f7; text-align: left; }
+#s3-root .eprog b { font-size: 13px; font-weight: 600; }
+#s3-root .eprog .epct { font-size: 13px; font-variant-numeric: tabular-nums; color: #c7d8ff; }
+#s3-root .eprog .ebar { grid-column: 1 / -1; height: 4px; border-radius: 2px; background: rgba(255,255,255,.14); overflow: hidden; display: block; }
+#s3-root .eprog .ebar i { display: block; height: 100%; width: 0; border-radius: 2px; background: linear-gradient(90deg, #7fb2ff, #c9a7ff); }
+/* 시즌2 사진 앱 사진 보기 화면 모양(app.js photo() 와 같은 치수: 툴바 높이 57, 둥근 단추 34, 아래 유리 막대 49) */
+#s3-root .ov.epage { padding: 0; place-items: stretch; background: transparent; } /* 사진 앱처럼 위 상태 막대(시각)는 보이게 */
+#s3-root .eraser.pv2 { max-width: none; height: 100%; gap: 0; align-items: stretch; padding-top: 59px; background: linear-gradient(transparent 59px, #000 59px); color: #f5f5f7; }
+#s3-root .pv2 .etb { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 57px; padding: 8px 17px 9px; }
+#s3-root .pv2 .etb h1 { flex: 1; margin: 0; text-align: center; font-size: 17px; font-weight: 600; line-height: 1.25; }
+#s3-root .pv2 .etb h1 small { display: block; margin-top: 3px; font-size: 10px; font-weight: 400; color: #aaa; }
+#s3-root .pv2 .ecirc { flex: none; display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.125); color: #fff; cursor: pointer; }
+#s3-root .pv2 .ecirc:disabled { opacity: .35; cursor: default; }
+#s3-root .pv2 svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+/* 문지른 위치를 사진 비율(3:4) 기준으로 재야 하므로 무대는 남는 공간 안에서 3:4 를 지킨다 */
+#s3-root .pv2 .ewrap { flex: 1; min-height: 0; display: grid; place-items: center; container-type: size; }
+#s3-root .pv2 .estage { width: min(100cqw, 75cqh); aspect-ratio: 3 / 4; border-radius: 0; background: #000; }
+#s3-root .pv2 .eacts { flex: none; display: flex; justify-content: center; margin: 8px 15px calc(var(--safe-b, 0px) + 32px); padding: 6px; border: 1px solid rgba(255,255,255,.19); border-radius: 30px; background: rgba(255,255,255,.11); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+#s3-root .pv2 .ego { display: flex; align-items: center; justify-content: center; gap: 7px; width: 100%; height: 37px; border: 0; border-radius: 24px; background: transparent; color: #fff; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+#s3-root .pv2 .ego:disabled { opacity: .35; cursor: default; }
+#s3-root .pv2 .ego.save { background: rgba(255,255,255,.92); color: #000; }
+
+/* 마주 앉아 하는 대화(engine.js scene) */
+#s3-root .ov.talkov { place-items: end center; padding-bottom: 12vh; }
+#s3-root .ov .nbg.still { animation: none; }
+#s3-root .ov.dim:has(> .nbg) { background: #000; } /* 장면 그림이 떠오르는 동안 뒤의 폰 홈 화면이 비치지 않게 */
+#s3-root .ov.talkov .nbg { filter: brightness(.55) saturate(.9); }
+#s3-root .ov .talk { position: relative; width: 100%; max-width: 340px; display: flex; flex-direction: column; gap: 6px; }
+#s3-root .talk small { color: #d1d1d6; font-size: 13px; text-shadow: 0 1px 8px rgba(0, 0, 0, .9); }
+#s3-root .talk p { margin: 0; padding: 14px 16px; border-radius: 18px; background: rgba(28, 28, 30, .86); backdrop-filter: blur(18px); color: #f2f2f7; font-size: 16px; line-height: 1.5; letter-spacing: -0.2px; white-space: pre-line; }
+#s3-root .talk p.was { color: #aeaeb2; background: rgba(28, 28, 30, .6); }
+#s3-root .talk .picks { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; margin-top: 10px; }
+/* 내가 고를 말은 내 말풍선처럼 오른쪽에 파랗게 — 상대가 한 말과 헷갈리지 않게 */
+#s3-root .talk .picks .btn { width: auto; max-width: 88%; margin-top: 0; padding: 12px 16px; border-radius: 18px; background: rgba(10, 132, 255, .92); color: #fff; font-weight: 500; text-align: left; }
+#s3-root .talk .picks .btn:has(.part) { display: grid; justify-items: end; gap: 4px; padding: 0; background: none; }
+#s3-root .talk .picks .btn .part { padding: 12px 16px; border-radius: 18px; background: rgba(10, 132, 255, .92); }
+#s3-root .tool .btn { white-space: pre-line; }
+#s3-root .tool .btn:has(.ftalk) { background: #b2c7d9; padding: 12px; }
+#s3-root .ftalk { display: grid; gap: 5px; }
+#s3-root .ftalk i { justify-self: start; max-width: 86%; padding: 7px 11px; border-radius: 13px; background: #fff; color: #111; font-style: normal; font-weight: 400; font-size: 14px; line-height: 1.35; text-align: left; }
+#s3-root .ftalk i.me { justify-self: end; background: #fee500; }
+
+/* 아이패드 앱 화면 */
+#s3-root .ipad-app { display: flex; flex-direction: column; gap: 10px; min-height: 220px; }
+#s3-root .ipad-app header { display: grid; grid-template-columns: 36px 1fr 36px; align-items: center; }
+#s3-root .ipad-app header button { font-size: 26px; color: #ff9f0a; text-align: left; }
+#s3-root .ipad-list { display: flex; flex-direction: column; gap: 1px; border-radius: 14px; overflow: hidden; text-align: left; }
+#s3-root .ipad-list p, #s3-root .ipad-list button { margin: 0; padding: 12px 14px; background: var(--card2); font-size: 14px; line-height: 1.5; white-space: pre-line; text-align: left; display: grid; gap: 2px; width: 100%; }
+#s3-root .ipad-list p { display: block; }
+#s3-root .ipad-calc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+#s3-root .ipad-calc output { grid-column: 1 / -1; text-align: right; font-size: 34px; font-weight: 300; padding: 4px 8px; }
+#s3-root .ipad-calc button { padding: 13px 0; border-radius: 999px; background: #333336; font-size: 20px; }
+#s3-root .ipad-calc button.eq { background: #ff9f0a; color: #fff; }
+
+/* 엔딩 모음: 15개가 스크롤 없이 한눈에 보이게, 못 본 엔딩은 세 칸씩 */
+.glass .ec-page ul { display: grid; grid-template-columns: repeat(3, 1fr); align-content: start; }
+.glass .ec-page .ec-row { grid-column: 1 / -1; }
+.glass .ec-page .ec-row.ec-locked { grid-column: auto; padding: 10px 6px; text-align: center; }
+
+/* 외전 다시보기(s3-replay.js): 엔딩 모음의 줄과, 메시지 앱 말풍선으로 읽는 화면 */
+.glass .ec-page .ec-row:not(.ec-locked) { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 12px; }
+.ec-row .ec-kind { justify-self: start; }
+.ec-row:not(.ec-locked) b { grid-column: 1; }
+.ec-row > button { grid-column: 2; grid-row: 1 / 3; min-height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: #0a84ff; color: #fff; font-size: 15px; font-weight: 600; }
+.ec-row .er-box { grid-column: 1 / -1; }
+.ec-row .er-btn { min-height: 44px; padding: 0 18px; border-radius: 22px; font-size: 15px; }
+.glass .gr-page { z-index: 98; background: #000; }
+.glass:has(.gr-page) #status { z-index: 99; }
+.gr-log { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 0 16px calc(48px + env(safe-area-inset-bottom, 0px)); }
+.gr-log section { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding-bottom: 36px; }
+.gr-log h3 { position: sticky; top: 0; z-index: 3; align-self: stretch; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin: 0 -16px 6px; padding: 12px 16px 10px; background: #000; border-bottom: .5px solid #ffffff1f; font-size: 13px; font-weight: 500; color: #8e8e93; }
+.gr-log h3 b { flex-basis: 100%; font-size: 17px; font-weight: 700; color: #fff; }
+.gr-log .sms2-bubble { margin: 0; -webkit-user-select: text; user-select: text; }
+.gr-log .sms2-bubble:not(.mine) + .mine, .gr-log .mine + .sms2-bubble:not(.mine), .gr-log .gr-other + .sms2-bubble { margin-top: 7px; }
+.gr-log .sms2-bubble:not(.mine):has(+ .sms2-bubble:not(.mine))::before, .gr-log .sms2-bubble:not(.mine):has(+ .sms2-bubble:not(.mine))::after,
+.gr-log .mine:has(+ .mine)::before, .gr-log .mine:has(+ .mine)::after { display: none; }
+.gr-other { align-self: flex-end; min-height: 36px; padding: 0 4px; border: 0; background: none; color: #0a84ff; font-size: 13px; }
+
+/* 남의 폰에 뜬 알림(engine.js peek): 눈앞에 놓인 폰 한 대. 누르면 알림이 밝아지고 자물쇠가 흔들린다 */
+#s3-root .peekov { background: #000b; cursor: pointer; }
+#s3-root .peek-phone { position: absolute; inset: 0; overflow: hidden; transform: scale(.76); border-radius: 58px; background: linear-gradient(165deg, #33465a, #121a24 62%, #0a0e14); box-shadow: 0 0 0 7px #2c2c2e, 0 0 0 9px #55555a, 0 30px 80px #000c; animation: s3-peek .45s cubic-bezier(.2, .8, .2, 1); }
+#s3-root .peek-who { position: absolute; top: 7.8%; left: 0; right: 0; text-align: center; font-size: 17px; font-weight: 600; color: #fff; }
+#s3-root .peek-phone .lock-noti { transition: transform .18s, background .18s; }
+#s3-root .peek-code { position: absolute; left: 0; right: 0; bottom: 116px; margin: 0; text-align: center; font-size: 17px; color: #fff; opacity: 0; transition: opacity .2s; }
+#s3-root .peekov.hit .lock-noti { transform: scale(1.05); background: #ffffff4d; }
+#s3-root .peekov.hit .lock-status-symbol { display: inline-block; animation: s3-shake .4s; }
+#s3-root .peekov.hit .peek-code { opacity: 1; }
+@keyframes s3-peek { from { opacity: 0; transform: translateY(40px) scale(.76); } }
+
+/* 결말 카드의 갈래 표시(시즌2 .st-end-kind 는 '갈래 · 이름' 두 칸이라 한 칸짜리로) */
+.s3-end-kind { margin: 0; padding: 6px 14px; border-radius: 999px; background: color-mix(in srgb, var(--end) 20%, transparent); color: var(--end); font-size: 13px; font-weight: 800; }
+
+/* 사진 앱 앨범 표지: 사진을 감싼 .photo-fill 에 네모 규칙이 없어 세로 사진이 길게 삐져나왔다(2026-12-25) → 옆 칸(즐겨찾기·공유 앨범)과 같은 둥근 네모 */
+.detail-album-cards button > .photo-fill, .detail-album-cards button > .st-shared-cover { width: 100%; height: auto; aspect-ratio: 1; border-radius: 10px; overflow: hidden; flex: none; }
+.detail-album-cards button > .photo-fill > img, .detail-album-cards button > .st-shared-cover > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* 첫 화면의 언어 단추(설치 안내·Apple 계정) */
+.s3-lang { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px; margin: 26px 0 0; }
+.s3-lang button { min-height: 44px; padding: 0 12px; border: 0; background: none; font: inherit; font-size: 15px; color: #8e8e93; cursor: pointer; }
+.s3-lang button.on { color: inherit; font-weight: 600; }
+
+/* 띄어쓰기가 없는 일본어·중국어는 keep-all 이면 줄이 안 바뀌어 화면 밖으로 잘린다(2026-12-25) */
+html:is([lang="ja"], [lang="zh-CN"]) .igs-text,
+html:is([lang="ja"], [lang="zh-CN"]) .glass[data-kk2] .kk2-ad-txt,
+html:is([lang="ja"], [lang="zh-CN"]) .nf-poster em,
+html:is([lang="ja"], [lang="zh-CN"]) .nf-new-logo,
+html:is([lang="ja"], [lang="zh-CN"]) .nf-hero-t,
+html:is([lang="ja"], [lang="zh-CN"]) .tl-kt .r p,
+html:is([lang="ja"], [lang="zh-CN"]) .tl-pop .noti p,
+html:is([lang="ja"], [lang="zh-CN"]) .shs-cell>b,
+html:is([lang="ja"], [lang="zh-CN"]) .cr-sec+.cr-thanks,
+html:is([lang="ja"], [lang="zh-CN"]) .ig-repost-bubble,
+html:is([lang="ja"], [lang="zh-CN"]) .ig-profile-grid>button>.ig-rp-note,
+html:is([lang="ja"], [lang="zh-CN"]) .st-end-inner h2,
+html:is([lang="ja"], [lang="zh-CN"]) .st-end-line,
+html:is([lang="ja"], [lang="zh-CN"]) .control-focus strong,
+html:is([lang="ja"], [lang="zh-CN"]) .ec-row b,
+html:is([lang="ja"], [lang="zh-CN"]) .ec-row p,
+html:is([lang="ja"], [lang="zh-CN"]) .ec-foot p,
+html:is([lang="ja"], [lang="zh-CN"]) .erase-page,
+html:is([lang="ja"], [lang="zh-CN"]) .sp-body,
+html:is([lang="ja"], [lang="zh-CN"]) .x-text,
+html:is([lang="ja"], [lang="zh-CN"]) .x-bubble,
+html:is([lang="ja"], [lang="zh-CN"]) .x-detail-text,
+html:is([lang="ja"], [lang="zh-CN"]) .x-card-art b,
+html:is([lang="ja"], [lang="zh-CN"]) #s3-signup .su-sub,
+html:is([lang="ja"], [lang="zh-CN"]) #s3-signup .su-note,
+html:is([lang="ja"], [lang="zh-CN"]) #s3-signup .su-err,
+html:is([lang="ja"], [lang="zh-CN"]) .x-quote-mine .x-quote-title,
+html:is([lang="ja"], [lang="zh-CN"]) .x-bio,
+html:is([lang="ja"], [lang="zh-CN"]) .x-n-text,
+html:is([lang="ja"], [lang="zh-CN"]) .x-gk p { word-break: normal; }
+#s3-signup .su-row label { white-space: nowrap; }
+html[lang="ja"] #s3-signup .su-row label { width: 92px; }
+#s3-signup .s3-lang { margin: -18px 0 4px; }
+/* 앱을 열면 캘린더 위에 뜨는 안내(s3-app.js news). 모양은 ios-dialogs.css 의 알림창 그대로 */
+#s3-news { position: absolute; inset: 0; z-index: 9710; display: flex; }
+#s3-news .ios-alert { background: rgba(246,246,248,.98); }
+#s3-news p { word-break: keep-all; overflow-wrap: anywhere; }
+#s3-news .s3-news-b { display: flex; gap: 10px; margin-top: 18px; }
+#s3-news .s3-news-b > * { flex: 1; min-width: 0; min-height: 48px; padding: 4px 8px; border: 0; border-radius: 24px; display: grid; place-items: center; background: rgba(120,120,128,.16); color: #000; font-family: inherit; line-height: 1.2; font-size: 17px; font-weight: 500; text-decoration: none; text-align: center; }
+#s3-news .s3-news-b > a { background: #0a84ff; color: #fff; font-weight: 600; }
+#s3-news .s3-news-n { width: 100%; min-height: 44px; margin: 4px 0 -8px; padding: 0; border: 0; background: none; color: #6c6c70; font-size: 14px; }
+#s3-news.no-store { position: fixed; z-index: 9900; } /* 처음 설정 시트(9800) 위 */
+:is(:lang(zh), :lang(ja)) #s3-news p { word-break: normal; line-break: strict; }

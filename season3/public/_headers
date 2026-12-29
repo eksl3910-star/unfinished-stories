@@ -1,0 +1,31 @@
+/sw.js
+  Cache-Control: no-cache
+  Service-Worker-Allowed: /
+
+/events.js
+  Cache-Control: no-cache
+
+/s3-app.js
+  Cache-Control: no-cache
+
+/engine.js
+  Cache-Control: no-cache
+
+/s3-style.css
+  Cache-Control: no-cache
+
+/
+  Cache-Control: no-cache
+
+/index.html
+  Cache-Control: no-cache
+
+/pack*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/*
+  Cache-Control: public, max-age=86400
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer

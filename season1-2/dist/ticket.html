@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>예매 내역 | 아트픽</title>
+<style>
+:root{--bg:#f4f4f6;--card:#fff;--ink:#16161a;--sub:#6e6e76;--line:#ececf0;--accent:#ff4f5e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 16px;background:#fff;border-bottom:1px solid var(--line)}
+.logo{font-weight:900;font-size:19px;letter-spacing:-.6px}.logo i{font-style:normal;color:var(--accent)}
+.top nav{display:flex;gap:14px;font-size:13px;color:var(--sub)}
+main{max-width:520px;margin:0 auto;padding:16px 16px 40px}
+.crumb{font-size:13px;color:var(--sub);margin:4px 2px 12px}
+.card{background:var(--card);border-radius:16px;padding:18px;margin-bottom:12px;box-shadow:0 1px 3px #0000000d}
+.show{display:flex;gap:14px}
+.poster{flex:none;width:92px;height:128px;border-radius:10px;position:relative;overflow:hidden;background:radial-gradient(circle at 30% 25%,#ffe08a 0 12%,transparent 13%),radial-gradient(circle at 70% 60%,#7cf2d0 0 18%,transparent 19%),radial-gradient(circle at 40% 80%,#ff7aa8 0 14%,transparent 15%),linear-gradient(160deg,#1b1640,#3a1f6b 55%,#0c2c4a)}
+.poster b{position:absolute;left:8px;right:8px;bottom:8px;color:#fff;font-size:11px;line-height:1.25;font-weight:800;letter-spacing:-.3px}
+.show h1{font-size:18px;line-height:1.35;margin:2px 0 6px;letter-spacing:-.4px}
+.show p{margin:0;font-size:13px;color:var(--sub)}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:#eef0f4;color:#4a4a55;margin-bottom:6px}
+.badge.done{background:#e9f8ef;color:#1b8a4b}
+h2{font-size:15px;margin:0 0 10px;letter-spacing:-.3px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.row:first-of-type{border-top:0}
+.row span{color:var(--sub)}.row b{font-weight:600;text-align:right}
+.row.total b{color:var(--accent);font-size:17px;font-weight:800}
+.qr{display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 0 2px}
+.qr .code{width:168px;height:168px;border-radius:12px;background:#f0f0f3;display:grid;place-items:center;color:var(--sub);font-size:13px;text-align:center;line-height:1.4;position:relative;overflow:hidden}
+.qr .code::before{content:"";position:absolute;inset:18px;background:repeating-linear-gradient(90deg,#d9d9de 0 6px,transparent 6px 12px),repeating-linear-gradient(0deg,#d9d9de 0 6px,transparent 6px 12px);opacity:.55}
+.qr .code span{position:relative;background:#f0f0f3cc;padding:6px 10px;border-radius:8px;font-weight:600}
+.qr small{color:var(--sub);font-size:12px}
+.btns{display:flex;gap:8px;margin-top:4px}
+.btns button{flex:1;height:46px;border-radius:12px;border:0;font:inherit;font-weight:700;font-size:14px}
+.btns .ghost{background:#eef0f4;color:#9a9aa3}
+.btns .main{background:var(--ink);color:#fff}
+ul.notice{margin:0;padding-left:18px;font-size:13px;color:var(--sub)}
+ul.notice li{margin:3px 0}
+footer{text-align:center;font-size:12px;color:#a0a0a8;margin-top:22px}
+.empty{text-align:center;padding:60px 20px;color:var(--sub)}
+.empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:6px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);opacity:0;background:#16161ae6;color:#fff;font-size:13px;padding:10px 16px;border-radius:999px;transition:.25s}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<header class="top"><div class="logo">ART<i>PICK</i></div><nav><span>전시</span><span>공연</span><span>MY</span></nav></header>
+<main id="app"></main>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+  var BOOKINGS={
+    'T2602-41872':{
+      title:'빛의 정원 : 미디어아트 특별전',place:'성수 아트홀 B1 전시관',period:'2026.01.17 ~ 2026.04.26',
+      date:'2026.02.28 (토) 14:00',qty:'성인 2매',buyer:'신유',
+      price:'18,000원 × 2',fee:'0원',total:'36,000원',pay:'신용카드 (일시불)',paidAt:'2026.02.21 23:42'
+    }
+  };
+  var no=(new URLSearchParams(location.search).get('no')||'').trim();
+  var b=BOOKINGS[no];
+  var app=document.getElementById('app');
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function row(k,v,cls){return '<div class="row '+(cls||'')+'"><span>'+esc(k)+'</span><b>'+esc(v)+'</b></div>';}
+  if(!b){app.innerHTML='<div class="empty"><b>예매 내역을 찾을 수 없습니다</b>예매번호를 다시 확인해 주세요.</div><footer>© 2026 ARTPICK</footer>';return;}
+  app.innerHTML=
+    '<p class="crumb">MY · 예매 내역 · '+esc(no)+'</p>'+
+    '<section class="card show"><div class="poster"><b>빛의 정원<br>LIGHT GARDEN</b></div><div><span class="badge done">관람 완료</span><h1>'+esc(b.title)+'</h1><p>'+esc(b.place)+'</p><p>'+esc(b.period)+'</p></div></section>'+
+    '<section class="card"><h2>예매 정보</h2>'+row('예매번호',no)+row('관람일시',b.date)+row('매수',b.qty)+row('예매자',b.buyer)+'</section>'+
+    '<section class="card"><h2>결제 정보</h2>'+row('티켓 금액',b.price)+row('예매 수수료',b.fee)+row('결제 금액',b.total,'total')+row('결제 수단',b.pay)+row('결제 일시',b.paidAt)+'</section>'+
+    '<section class="card"><h2>입장권</h2><div class="qr"><div class="code"><span>사용한 입장권입니다</span></div><small>2026.02.28 14:02 입장 확인</small></div></section>'+
+    '<section class="card"><div class="btns"><button class="ghost" id="cancel">예매 취소</button><button class="main" id="again">다시 예매하기</button></div></section>'+
+    '<section class="card"><h2>유의사항</h2><ul class="notice"><li>관람일 전날 17:00까지 취소할 수 있습니다.</li><li>관람 당일 취소·변경은 불가합니다.</li><li>입장 마감은 관람 종료 1시간 전입니다.</li></ul></section>'+
+    '<footer>© 2026 ARTPICK</footer>';
+  var t=document.getElementById('toast'),tm=0;
+  function toast(m){t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){t.classList.remove('on');},1800);}
+  document.getElementById('cancel').onclick=function(){toast('관람이 끝난 예매는 취소할 수 없습니다');};
+  document.getElementById('again').onclick=function(){toast('이 전시는 예매 기간이 끝났습니다');};
+})();
+</script>
+</body>
+</html>

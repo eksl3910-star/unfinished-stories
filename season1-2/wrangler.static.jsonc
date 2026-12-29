@@ -1,0 +1,8 @@
+{
+  "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json",
+  // The game's images, sounds and videos, served from static.example.com with no Worker code, so these requests are not billed.
+  // Deploy with: npx wrangler deploy -c wrangler.static.jsonc   (only when files in dist/assets change; deploy.sh does it)
+  "name": "tus-static",
+  "compatibility_date": "2026-05-01",
+  "assets": { "directory": "./dist/assets", "not_found_handling": "none" }
+}

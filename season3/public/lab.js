@@ -1,0 +1,10 @@
+Object.defineProperty(window,'TUS_LAB',{
+  value:true,
+  writable:false,
+  configurable:true
+});
+Object.defineProperty(window,'TUS_SUE',{
+  value:true,
+  writable:false,
+  configurable:true
+});

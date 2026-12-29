@@ -1,0 +1,5 @@
+# TWS Instagram highlights: off for now (IG_TWS_HIGHLIGHTS in instagram.js). The files stay here but are not deployed.
+assets/instagram/reference/highlight-*.webp
+# Story 2: public since 2026-11-11 (owner). Its bundle app2.*.js and assets/story2 ship; the loose source files stay out.
+s2-*.js
+dev2.html

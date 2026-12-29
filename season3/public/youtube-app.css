@@ -1,0 +1,196 @@
+/* YouTube app (light, iPhone layout) */
+.yt-app{background:#fff;color:#0f0f0f;font-family:-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif}
+.yt-app button{background:none;border:0;color:inherit;padding:0;font:inherit;text-align:left}
+.yt-ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.yt-ic.red{color:#f00}.yt-ic.big{width:34px;height:34px;stroke-width:1.4}
+.yt-top{display:flex;align-items:center;justify-content:space-between;padding:6px 12px 6px 14px;height:44px;background:#fff;position:relative;z-index:2}
+.yt-logo{display:flex;align-items:center;gap:3px;font-weight:700;font-size:20px;letter-spacing:-1.1px;font-family:Arial,sans-serif}
+.yt-logo b{width:28px;height:20px;border-radius:6px;background:#f00;position:relative;margin-right:2px}
+.yt-logo b::after{content:'';position:absolute;left:11px;top:5.5px;border-left:8px solid #fff;border-top:4.5px solid transparent;border-bottom:4.5px solid transparent}
+.yt-top-ic{display:flex;gap:18px}.yt-top-ic button{position:relative;display:grid}
+.yt-top-ic em{position:absolute;top:-4px;right:-7px;background:#cc0000;color:#fff;font-style:normal;font-size:10px;font-weight:600;border-radius:8px;padding:0 4px;line-height:15px}
+.yt-scroll{padding:0 0 96px!important;background:#fff}
+.yt-chips{display:flex;gap:8px;overflow-x:auto;padding:6px 12px 10px;scrollbar-width:none}.yt-chips::-webkit-scrollbar{display:none}
+.yt-chip{flex:0 0 auto;background:#f2f2f2!important;border-radius:8px!important;padding:6px 12px!important;font-size:14px;font-weight:500;white-space:nowrap}
+.yt-chip.on{background:#0f0f0f!important;color:#fff!important}.yt-chip.ic{display:grid;place-items:center;padding:4px 8px!important}.yt-chip.ic .yt-ic{width:20px;height:20px}
+.yt-card{display:block;width:100%;margin-bottom:18px}
+.yt-thumb{position:relative;display:block;width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,color-mix(in srgb,var(--t) 55%,#fff),var(--t));overflow:hidden}
+.yt-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.yt-thumb i{position:absolute;right:8px;bottom:8px;background:#000c;color:#fff;font-style:normal;font-size:12px;font-weight:600;border-radius:4px;padding:1px 4px}
+.yt-thumb.tall{aspect-ratio:9/16;border-radius:8px}
+.yt-row{display:flex;gap:12px;padding:12px 12px 0;align-items:flex-start}
+.yt-av{flex-shrink:0;width:36px;height:36px;border-radius:50%;background:var(--t,#999);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:600}
+.yt-av.sm{width:26px;height:26px;font-size:12px}.yt-av.xs{width:22px;height:22px;font-size:10px}.yt-av.lg{width:56px;height:56px;font-size:22px}.yt-av.xl{width:72px;height:72px;font-size:30px}
+.yt-av.me{background:#7b5ea7}
+.yt-txt{flex:1;min-width:0}.yt-txt b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;font-weight:500;line-height:1.35}
+.yt-txt small,.yt-hcard small{display:block;color:#606060;font-size:12px;margin-top:3px}
+.yt-more{width:18px;height:18px;color:#0f0f0f;margin-top:2px}
+.yt-shelf{padding:4px 0 20px;border-top:6px solid #f2f2f2;border-bottom:6px solid #f2f2f2;margin-bottom:16px}
+.yt-shelf h3{display:flex;align-items:center;gap:6px;font-size:18px;margin:12px 12px 10px}
+.yt-shorts-row{display:flex;gap:8px;overflow-x:auto;padding:0 12px;scrollbar-width:none}.yt-shorts-row::-webkit-scrollbar{display:none}
+.yt-shorts-row button{flex:0 0 44%}.yt-shorts-row b{display:block;font-size:14px;font-weight:500;margin-top:6px;line-height:1.3}.yt-shorts-row small{color:#606060;font-size:12px}
+.yt-tabbar{position:absolute;left:0;right:0;bottom:0;height:83px;display:flex;justify-content:space-around;align-items:flex-start;padding-top:6px;background:#fff;border-top:.5px solid #e5e5e5;z-index:3}
+.yt-tabbar button{display:flex!important;flex-direction:column;align-items:center;gap:2px;width:64px;text-align:center!important}
+.yt-tabbar small{font-size:10px}.yt-tabbar button.on .yt-ic{fill:currentColor}.yt-tabbar button.on .yt-ic path[d^="m10.5"]{fill:#fff}
+/* watch */
+.yt-watch-page{background:#fff}
+.yt-player{position:relative;width:100%;aspect-ratio:16/9;background:#000;margin-top:47px}
+.yt-player video{width:100%;height:100%;display:block;background:#000}
+.yt-player-blank{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#ffffff1f 0 18px,transparent 19px),#000}
+.yt-player-blank::after{content:'';position:absolute;left:50%;top:50%;transform:translate(-35%,-50%);border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.yt-player-back{position:absolute;left:6px;top:6px;color:#fff!important;display:grid}
+.yt-watch-page{display:flex!important;flex-direction:column}.yt-watch-page .yt-scroll{position:relative!important;inset:auto!important;flex:1;min-height:0;overflow-y:auto;padding-bottom:30px!important}
+.yt-w-title{padding:12px 12px 4px}.yt-w-title h2{font-size:18px;font-weight:700;line-height:1.3;margin:0 0 6px}.yt-w-title small{font-size:12px;color:#606060}.yt-w-title small b{color:#0f0f0f;font-weight:600}
+.yt-w-ch{display:flex;align-items:center;gap:10px;padding:10px 12px}.yt-w-ch b{font-size:15px}.yt-w-ch small{color:#606060;font-size:12px;flex:1}
+.yt-subbtn{background:#0f0f0f!important;color:#fff!important;border-radius:18px!important;padding:8px 15px!important;font-size:14px;font-weight:600;display:flex!important;align-items:center;gap:4px}
+.yt-subbtn.on{background:#f2f2f2!important;color:#0f0f0f!important}.yt-subbtn .yt-ic{width:16px;height:16px}.yt-subbtn.sm{padding:5px 11px!important;font-size:12px}
+.yt-w-acts{display:flex;gap:8px;overflow-x:auto;padding:4px 12px 12px;scrollbar-width:none}.yt-w-acts::-webkit-scrollbar{display:none}
+.yt-pill{flex:0 0 auto;display:flex!important;align-items:center;gap:6px;background:#f2f2f2!important;border-radius:18px!important;padding:7px 13px!important;font-size:13px;font-weight:600;white-space:nowrap}
+.yt-pill .yt-ic{width:20px;height:20px}.yt-pill.on .yt-ic,.yt-likes button.on .yt-ic{fill:currentColor}
+.yt-likes{padding:0!important;gap:0}.yt-likes button{display:flex;align-items:center;gap:6px;padding:7px 12px}.yt-likes i{width:1px;height:20px;background:#ccc}
+.yt-w-cmt{margin:0 12px 16px;background:#f2f2f2;border-radius:12px;padding:10px 12px}.yt-w-cmt b{font-size:14px}.yt-w-cmt b small{color:#606060;font-weight:400;margin-left:4px}
+.yt-w-cmt>span{display:flex;align-items:center;gap:8px;font-size:13px;margin-top:6px}
+/* shorts */
+.yt-shorts-page{background:#000;color:#fff}
+.yt-short-view{position:absolute;inset:0 0 83px;background:#000}
+.yt-short-view video,.yt-short-blank{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.yt-short-blank{background:linear-gradient(170deg,color-mix(in srgb,var(--t) 60%,#000),#000 85%)}
+.yt-short-side{position:absolute;right:8px;bottom:110px;display:flex;flex-direction:column;gap:20px;z-index:2}
+.yt-short-side button{display:flex!important;flex-direction:column;align-items:center;gap:4px;color:#fff!important}.yt-short-side .yt-ic{width:30px;height:30px}.yt-short-side small{font-size:12px}
+.yt-short-info{position:absolute;left:12px;right:70px;bottom:20px;z-index:2}.yt-short-info>span{display:flex;align-items:center;gap:8px;font-size:14px}
+.yt-short-info p{margin:10px 0 0;font-size:14px;line-height:1.35}
+.yt-short-next{position:absolute;inset:47px 70px 160px 0;z-index:1}
+.yt-shorts-page .yt-tabbar{background:#000;color:#fff;border-top-color:#222}
+/* subscriptions / you */
+.yt-subs-row{display:flex;gap:14px;overflow-x:auto;padding:8px 12px;align-items:center;scrollbar-width:none}.yt-subs-row>span{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px}.yt-subs-row>b{color:#065fd4;font-size:14px;margin-left:auto;padding-left:8px}
+.yt-empty{color:#606060;text-align:center;padding:40px 20px;font-size:14px}
+.yt-me-head{display:flex;align-items:center;gap:14px;padding:10px 14px 18px}.yt-me-head b{font-size:22px;display:block}.yt-me-head small{color:#606060;font-size:12px}
+.yt-sec h3{display:flex;justify-content:space-between;align-items:center;font-size:18px;margin:6px 12px 10px}.yt-sec h3 small{font-size:13px;font-weight:500;border:1px solid #ddd;border-radius:16px;padding:4px 10px}
+.yt-hrow{display:flex;gap:10px;overflow-x:auto;padding:0 12px 18px;scrollbar-width:none}.yt-hrow::-webkit-scrollbar{display:none}
+.yt-hcard{flex:0 0 42%;display:block}.yt-hcard .yt-thumb{border-radius:8px}.yt-hcard b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;font-weight:500;margin-top:6px;line-height:1.3}
+.yt-thumb.pl i{left:auto;right:0;top:0;bottom:0;border-radius:0;width:40%;display:grid;place-items:center;font-size:14px}
+.yt-menu{border-top:.5px solid #e5e5e5;padding:6px 0}.yt-menu span{display:flex;align-items:center;gap:20px;padding:13px 16px;font-size:15px}
+/* Shorts screen: the usual tab bar, dark */
+.yt-shorts-page .yt-tabbar{background:#000!important;color:#fff;border-top-color:#222!important}
+/* Shorts shelf: two columns, title over the picture */
+.yt-shelf h3{justify-content:flex-start}.yt-shelf h3 span{margin-left:auto;display:grid}
+.yt-shorts-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px}
+.yt-shorts-grid button{position:relative;display:block;border-radius:10px;overflow:hidden}
+.yt-shorts-grid .yt-thumb.tall{border-radius:10px}
+.yt-shorts-grid b{position:absolute;left:0;right:0;bottom:0;padding:30px 9px 9px;color:#fff;font-size:14px;font-weight:600;line-height:1.3;background:linear-gradient(transparent,#000a);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.yt-new{position:absolute;left:6px;top:6px;background:#fff;color:#0f0f0f;font-style:normal;font-size:11px;font-weight:600;border-radius:4px;padding:2px 5px}
+.yt-sg-more{position:absolute;right:4px;top:6px;color:#fff;display:grid}.yt-sg-more .yt-ic{width:18px;height:18px;transform:rotate(90deg)}
+/* Shorts player */
+.yt-short-top{position:absolute;top:52px;right:10px;display:flex;gap:18px;z-index:3}.yt-short-top button{color:#fff!important;display:grid}
+.yt-short-side{bottom:150px!important;gap:16px!important}.yt-short-side .yt-ic{width:30px;height:30px}
+.yt-short-chip{display:grid;place-items:center;margin-top:4px}.yt-av.sq{width:34px;height:34px;border-radius:8px;border:2px solid #fff;font-size:13px}
+.yt-short-info{bottom:96px!important;right:64px!important}
+.yt-short-info p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yt-subbtn.white{background:#fff!important;color:#0f0f0f!important;border-radius:16px!important}.yt-subbtn.white.on{background:#ffffff33!important;color:#fff!important}
+.yt-short-rel{display:block!important;margin-top:10px;background:#ffffff26!important;color:#fff!important;border-radius:16px!important;padding:6px 12px!important;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.yt-short-progress{position:absolute;left:0;right:0;bottom:83px;height:2px;background:#ffffff40}.yt-short-progress::after{content:'';position:absolute;left:0;top:0;bottom:0;width:15%;background:#fff}
+.yt-short-view{bottom:0!important}
+/* search */
+.yt-sbar{display:flex;align-items:center;gap:8px;padding:6px 10px;margin-top:47px}
+.yt-sbar>button{display:grid;color:#0f0f0f}
+.yt-sbar form{flex:1}.yt-sbar input{width:100%;height:38px;border:0;border-radius:19px;background:#f2f2f2;padding:0 16px;font-size:16px;color:#0f0f0f;outline:none}
+.yt-mic{width:40px;height:40px;border-radius:50%!important;background:#f2f2f2!important;place-items:center}
+.yt-search-page .yt-scroll{position:relative!important;inset:auto!important;height:calc(100% - 97px);overflow-y:auto;padding-bottom:40px!important}
+.yt-hist{display:flex;align-items:center;padding:0 10px 0 14px}
+.yt-hist-main{flex:1;display:flex!important;align-items:center;gap:18px;padding:12px 0;min-width:0}
+.yt-hist-main>span{flex:1;min-width:0}.yt-hist-main b{display:block;font-size:16px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yt-hist-main small{display:flex;align-items:center;gap:5px;font-size:12px;color:#606060;margin-top:2px}.yt-hist-main small i{width:6px;height:6px;border-radius:50%;background:#065fd4}
+.yt-thumb.mini{width:62px;flex-shrink:0;border-radius:6px}
+.yt-hist>button:last-child{display:grid;padding:8px;margin-left:8px}
+.yt-av{overflow:hidden}.yt-av img{width:100%;height:100%;object-fit:cover;display:block}
+/* channel page */
+.yt-ch-page .yt-ch-top{justify-content:space-between}.yt-ch-top>button{display:grid}
+.yt-ch-head{display:flex;gap:14px;align-items:center;padding:8px 14px 12px}
+.yt-av.ch{width:72px;height:72px;font-size:28px}
+.yt-ch-head h2{margin:0 0 3px;font-size:22px;font-weight:700}.yt-ch-head small{display:block;color:#606060;font-size:12px;line-height:1.4}
+.yt-ch-head p{margin:5px 0 0;font-size:12px;color:#606060}.yt-ch-head p b{color:#0f0f0f}
+.yt-ch-sub{display:flex!important;justify-content:center;margin:0 14px 10px;width:calc(100% - 28px)}
+.yt-ch-tabs{display:flex;gap:22px;padding:0 14px;border-bottom:1px solid #e5e5e5;font-size:14px;font-weight:600;color:#606060}
+.yt-ch-tabs span{padding:10px 0}.yt-ch-tabs span.on{color:#0f0f0f;border-bottom:2px solid #0f0f0f}
+.yt-ch-row{display:flex!important;gap:10px;padding:6px 12px;align-items:flex-start;width:100%}
+.yt-ch-thumb{flex:0 0 160px}.yt-ch-thumb .yt-thumb{border-radius:8px}
+.yt-ch-row .yt-txt b{font-size:14px}.yt-ch-row .yt-more{flex-shrink:0}
+.yt-chlink{cursor:pointer}
+/* watch page: the back button sits above the video (not over the player's own buttons), and the video scrolls with the page */
+.yt-watch-page{display:block!important}
+.yt-watch-page>.yt-scroll{position:absolute!important;inset:0!important;overflow-y:auto;padding:47px 0 30px!important}
+.yt-wbar{height:40px;display:flex;align-items:center;padding:0 8px}.yt-wbar button{display:grid;color:#0f0f0f}
+.yt-watch-page .yt-player{margin-top:0!important}
+.yt-watch-page>.yt-scroll{padding-top:0!important}
+/* Shorts player details (reference): verified mark, sound pill, comment bar */
+.yt-verified{display:inline-block;width:13px;height:13px;border-radius:50%;background:#aaa url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m7 12.5 3.2 3.2L17 9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/10px no-repeat;margin-left:-4px}
+.yt-short-sound{display:inline-flex;max-width:100%;margin-top:8px;background:#ffffff26;border-radius:14px;padding:4px 10px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yt-short-cmt{display:flex;align-items:center;gap:8px;margin-top:10px;height:36px;border-radius:18px;background:#ffffff1f;padding:0 12px 0 6px;font-size:13px;color:#ffffffb3}
+.yt-short-cmt .yt-cmt-ph{flex:1}.yt-short-cmt .yt-av{flex:0 0 24px;width:24px;height:24px}.yt-short-cmt i{font-style:normal;font-size:15px}
+.yt-short-info{bottom:96px!important}
+.yt-av.sq img{border-radius:6px}
+/* home Shorts titles: at most two lines (the text is also cut at 24 characters) */
+.yt-shorts-grid b{display:block!important}
+.yt-shorts-grid .yt-sg-t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-all}
+/* the next short rising from below while the current one slides up */
+.yt-short-view{will-change:transform}
+.yt-short-incoming{position:absolute;inset:0;z-index:0;background:#000;overflow:hidden}
+.yt-short-incoming .yt-thumb{position:absolute;inset:0;width:100%;height:100%;border-radius:0;aspect-ratio:auto}
+.yt-short-incoming img{width:100%;height:100%;object-fit:cover}
+/* channel video list: room around each row (the general button reset was removing the padding) */
+.yt-ch-row{padding:8px 12px!important;gap:12px!important;box-sizing:border-box}
+.yt-ch-row+.yt-ch-row{margin-top:4px}
+.yt-ch-row .yt-txt{padding-top:2px}
+/* channel tabs and sort chips are buttons now */
+.yt-ch-tabs button{padding:10px 0!important;background:none!important;border:0;border-bottom:2px solid transparent;font:inherit;color:inherit;border-radius:0}
+.yt-ch-tabs button.on{color:#0f0f0f;border-bottom-color:#0f0f0f}
+.yt-chips button.yt-chip{border:0;font:inherit;font-size:14px;font-weight:500}
+.yt-ch-shorts{grid-template-columns:1fr 1fr 1fr!important;gap:2px!important;padding:8px 0!important}
+.yt-ch-shorts button{border-radius:0!important}.yt-ch-shorts .yt-thumb.tall{border-radius:0!important}
+.yt-ch-shorts b{font-size:12px!important;padding:24px 6px 6px!important}
+/* 재생목록: the last liked / saved video's thumbnail under the count strip */
+.yt-thumb.pl.has img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.yt-thumb.pl.has i{background:rgba(0,0,0,.62)!important;color:#fff}
+/* 기록 cards: titles two lines at most, so the thumbnails line up */
+.yt-hrow{align-items:flex-start!important}
+.yt-hcard{display:flex!important;flex-direction:column;align-items:stretch;justify-content:flex-start}
+.yt-hcard b{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em;line-height:1.3}
+/* thumbnail kept over the next short until its video plays */
+.yt-short-cover{position:absolute;inset:0;z-index:0;pointer-events:none;transition:opacity .2s}
+.yt-short-cover.off{opacity:0}
+.yt-short-cover .yt-thumb{position:absolute;inset:0;width:100%;height:100%;border-radius:0;aspect-ratio:auto}
+.yt-short-cover img{width:100%;height:100%;object-fit:cover}
+/* search: the bar sits right under the status bar; history rows without thumbnails */
+.yt-sbar{margin-top:0!important;padding:4px 10px 8px!important}
+.yt-hist-main{flex:1}
+/* Shorts: progress bar, tap to pause, filled like / save, sheets */
+.yt-short-progress{z-index:2}.yt-short-progress b{display:block;height:100%;width:0;background:#fff}
+.yt-short-side button.on svg path{fill:currentColor}
+.yt-s-playmark{position:absolute;left:50%;top:45%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:3;pointer-events:none;animation:ytpm .6s ease forwards}
+.yt-s-playmark.paused{animation:none}.yt-s-playmark svg{width:30px;height:30px}
+@keyframes ytpm{0%{opacity:0;transform:scale(.7)}25%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.15)}}
+.yt-s-sheet{position:absolute;inset:0;z-index:20}
+.yt-s-dim{position:absolute;inset:0;background:rgba(0,0,0,0);transition:background .22s}
+.yt-s-sheet.on .yt-s-dim{background:rgba(0,0,0,.35)}
+.yt-s-panel{position:absolute;left:0;right:0;bottom:0;background:#212121;color:#fff;border-radius:16px 16px 0 0;transform:translateY(100%);transition:transform .22s cubic-bezier(.2,.8,.2,1);max-height:72%;display:flex;flex-direction:column;padding-bottom:20px}
+.yt-s-sheet.on .yt-s-panel{transform:none}
+.yt-s-panel header{display:flex;align-items:center;gap:8px;padding:14px 16px 10px;border-bottom:1px solid #3a3a3a}
+.yt-s-panel header b{font-size:17px}.yt-s-panel header small{color:#aaa;font-size:14px;flex:1}
+.yt-s-x{margin-left:auto;width:32px;height:32px;display:grid;place-items:center;background:none!important;color:#fff;border:0}.yt-s-x svg{width:22px;height:22px}
+.yt-cm-list{overflow-y:auto;flex:1;padding:6px 0}
+.yt-cm-row{display:flex;gap:10px;padding:10px 16px}
+.yt-cm-av{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:700}
+.yt-cm-row small{color:#aaa;font-size:12px}.yt-cm-row p{margin:2px 0 6px;font-size:14px;line-height:1.4;white-space:pre-wrap}
+.yt-cm-act{display:flex;align-items:center;gap:6px;color:#aaa;font-size:12px}.yt-cm-act svg{width:15px;height:15px}.yt-cm-act em{font-style:normal;margin-right:14px}.yt-cm-act b{font-weight:600}
+.yt-cm-form{border-top:1px solid #3a3a3a;padding:8px 12px 0}
+.yt-cm-emo{display:flex;justify-content:space-between;padding:2px 4px 8px}.yt-cm-emo button{background:none!important;border:0;font-size:22px;padding:0}
+.yt-cm-in{display:flex;align-items:center;gap:8px}
+.yt-cm-in input{flex:1;height:36px;border-radius:18px;border:0;background:#3a3a3a;color:#fff;padding:0 14px;font-size:14px;outline:none}
+.yt-cm-send{width:34px;height:34px;border:0;background:none!important;color:#3ea6ff;display:grid;place-items:center}.yt-cm-send svg{width:22px;height:22px}
+.yt-sh-row{display:flex;justify-content:space-between;padding:18px 14px 6px}
+.yt-sh-row button{display:flex;flex-direction:column;align-items:center;gap:7px;background:none!important;border:0;color:#fff;width:60px}
+.yt-sh-row i{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:16px;font-weight:800}.yt-sh-row small{font-size:12px;color:#ddd}
+.yt-rm-row{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 18px!important;background:none!important;border:0;color:#fff;text-align:left;width:100%}
+.yt-rm-row b{font-size:15px}.yt-rm-row small{font-size:12.5px;color:#aaa}
+.yt-s-toast{position:absolute;left:50%;bottom:110px;transform:translate(-50%,10px);opacity:0;background:#f1f1f1;color:#0f0f0f;font-size:13px;padding:9px 14px;border-radius:8px;transition:.2s;z-index:25;white-space:nowrap}
+.yt-s-toast.on{opacity:1;transform:translate(-50%,0)}

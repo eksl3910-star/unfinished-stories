@@ -1,0 +1,252 @@
+
+.glass[data-kk2]{background:#fff!important;background-image:none!important}
+.glass[data-kk2] #status{background:transparent!important;color:#000!important}
+.glass[data-kk2] #status svg{color:#000!important;fill:currentColor}
+.glass[data-kk2] .kk2-page{--kk-text:#191919;--kk-sub:#8b8b8b;--kk-line:#f0f0f0;--kk-red:#ff4b3e;background:#fff!important;color:var(--kk-text)!important;font-family:-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif}
+.glass[data-kk2] .kk2-page .avatar{width:47px!important;height:47px!important;border-radius:17px!important;background:#aae0dc!important;overflow:hidden;flex-shrink:0;display:grid!important;place-items:center}
+.glass[data-kk2] .kk2-page .avatar svg{width:56%!important;height:56%!important;color:#fff!important;fill:#fff!important;opacity:.95}
+.glass[data-kk2] .kk2-page .avatar img{width:100%;height:100%;object-fit:cover}
+/* header: title 23px/800 at x16, three 21px icons 40px apart, the last ending 29px from the right */
+.glass[data-kk2] .detail-kakao-header{display:flex!important;align-items:center;gap:19px;padding:58px 29px 0 16px!important;height:auto!important;background:#fff!important;border:0!important}
+.glass[data-kk2] .detail-kakao-header h1{flex:1;margin:0!important;font-size:23px!important;font-weight:800!important;letter-spacing:-.3px;color:#191919!important}
+.glass[data-kk2] .detail-kakao-header>button{width:21px;height:21px;padding:0!important;color:#191919!important;background:none!important}
+.glass[data-kk2] .detail-kakao-header>button svg{width:21px!important;height:21px!important}
+.glass[data-kk2] .kk2-me{flex:1;display:flex!important;align-items:center;gap:8px;min-width:0;width:auto!important;height:auto!important}
+.glass[data-kk2] .kk2-me .avatar{width:33px!important;height:33px!important;border-radius:12px!important}.glass[data-kk2] .kk2-me h1{flex:0 1 auto}
+/* pills: 37px high, 15px text, 6px apart; 전체 black */
+.glass[data-kk2] .detail-kakao-content{background:#fff!important;padding:0 0 110px!important}
+.glass[data-kk2] .detail-kakao-chips{display:flex!important;gap:6px!important;padding:14px 16px 10px!important;overflow-x:auto;scrollbar-width:none}
+.glass[data-kk2] .detail-kakao-chips button{height:37px!important;padding:0 16px!important;border-radius:19px!important;background:#f2f2f2!important;color:#5d5d5d!important;font-size:15px!important;font-weight:500!important;border:0!important;display:inline-flex!important;align-items:center;gap:5px;white-space:nowrap;flex-shrink:0}
+.glass[data-kk2] .detail-kakao-chips button.selected{background:#191919!important;color:#fff!important;font-weight:700!important}
+.glass[data-kk2] .detail-kakao-chips em{font-style:normal;background:var(--kk-red);color:#fff;font-size:12px;font-weight:700;border-radius:9px;min-width:18px;height:18px;padding:0 5px;display:inline-grid;place-items:center}
+.glass[data-kk2] .detail-kakao-chips .kk2-chip-icon{width:37px;padding:0!important;justify-content:center}.glass[data-kk2] .kk2-chip-icon svg{width:19px;height:19px}
+/* chat rows: 47px photo at x16, name at x75, row ~72px */
+.glass[data-kk2] #chat-list .chat-row,.glass[data-kk2] .kk2-row{display:flex!important;align-items:center;gap:12px;width:100%;padding:12px 16px!important;min-height:72px;background:#fff!important;border:0!important;text-align:left}
+.glass[data-kk2] #chat-list .chat-copy,.glass[data-kk2] .kk2-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.glass[data-kk2] #chat-list .chat-copy strong,.glass[data-kk2] .kk2-copy strong{font-size:16.5px!important;font-weight:600!important;color:#191919!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.glass[data-kk2] #chat-list .chat-copy p{margin:0!important;font-size:14px!important;line-height:19px;color:var(--kk-sub)!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal!important}
+.glass[data-kk2] .kk2-copy small{font-size:14px;color:var(--kk-sub)}
+.glass[data-kk2] #chat-list .chat-right{align-self:flex-start;display:flex!important;flex-direction:column;align-items:flex-end;gap:8px;padding-top:5px;font-size:12.5px!important;color:#9a9a9a!important;white-space:nowrap}
+.glass[data-kk2] #chat-list .unread{position:static!important;background:var(--kk-red)!important;color:#fff!important;font-size:12px!important;font-weight:700;min-width:21px;height:21px;border-radius:11px!important;padding:0 6px;display:grid!important;place-items:center;line-height:1}
+/* friends: section heads 15px/700 with a chevron, update photos with names under, birthday row, 가나다순 switch */
+.glass[data-kk2] .kk2-sec{display:flex;align-items:center;gap:10px;padding:22px 16px 8px}.glass[data-kk2] .kk2-sec>b{flex:1;font-size:15px;font-weight:700;color:#191919}.glass[data-kk2] .kk2-sec>b span{font-weight:700}
+.glass[data-kk2] .kk2-sec>i{width:20px;height:20px;color:#8b8b8b;font-style:normal}.glass[data-kk2] .kk2-sec>i svg{width:20px;height:20px}
+.glass[data-kk2] .kk2-seg{display:flex;background:#f2f2f2;border-radius:16px;padding:3px;font-size:13px}.glass[data-kk2] .kk2-seg>*{padding:5px 9px;border-radius:13px;color:#6b6b6b;font-weight:500}.glass[data-kk2] .kk2-seg>b{background:#fff;color:#191919;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.glass[data-kk2] .kk2-updates{display:flex;gap:28px;padding:8px 16px 4px;overflow-x:auto;scrollbar-width:none}
+.glass[data-kk2] .kk2-updates>button{position:relative;display:flex!important;flex-direction:column;align-items:center;gap:8px;width:auto!important;height:auto!important;padding:0!important;background:none!important}
+.glass[data-kk2] .kk2-updates small{font-size:13px;color:#191919;max-width:62px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.glass[data-kk2] .kk2-dot{position:absolute;top:0;right:-2px;width:6px;height:6px;border-radius:50%;background:var(--kk-red)}
+.glass[data-kk2] .kk2-arrow{width:33px;height:33px;margin:7px;border-radius:50%;background:#f2f2f2;display:grid;place-items:center;color:#191919}.glass[data-kk2] .kk2-arrow svg{width:18px;height:18px}
+.glass[data-kk2] .kk2-cake{width:47px;height:47px;border-radius:17px;background:#ffe3e9;display:grid;place-items:center;flex-shrink:0}.glass[data-kk2] .kk2-cake svg{width:30px;height:30px}
+.glass[data-kk2] .kk2-bday strong{font-weight:500!important}
+/* tab bar: five 21px icons, no labels, centered 67px above the bottom edge */
+.glass[data-kk2] .detail-kakao-dock{position:absolute!important;left:0;right:0;bottom:0;height:100px!important;padding:0 0 34px!important;display:flex!important;align-items:center;background:rgba(255,255,255,.96)!important;border-top:0!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.glass[data-kk2] .detail-kakao-dock button{flex:1;position:relative;display:grid!important;place-items:center;height:44px;color:#b9bcbf!important;background:none!important}
+.glass[data-kk2] .detail-kakao-dock button.selected{color:#191919!important}.glass[data-kk2] .detail-kakao-dock button svg{width:23px!important;height:23px!important}
+.glass[data-kk2] .detail-kakao-dock .detail-kakao-dot:not(:empty){position:absolute;top:0;left:calc(50% + 2px);background:var(--kk-red);color:#fff;font-size:11.5px;font-weight:700;min-width:20px;height:18px;border-radius:9px;padding:0 5px;display:grid;place-items:center}
+/* ── chat room: #afc0cf, glass back pill (80×43) and button group (125×43) centered 83px down, title 18px/700 */
+.glass[data-kk2] .chat-page.kk2-page,.glass[data-kk2] .chat-page.kk2-page .chat-scroll{background:#afc0cf!important}
+.glass[data-kk2] .chat-page.kk2-page{position:relative}
+.glass[data-kk2] .chat-page>.toolbar{position:absolute!important;left:0;right:0;top:0;z-index:5;height:auto!important;display:flex!important;align-items:center;gap:8px;padding:62px 16px 10px!important;background:linear-gradient(#afc0cf 70%,rgba(175,192,207,0))!important;border:0!important}
+.glass[data-kk2] .chat-page>.toolbar h1{flex:1;text-align:center;margin:0!important;font-size:18px!important;font-weight:700!important;color:#1d1d1d!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.glass[data-kk2] .kk2-glass{height:43px;border-radius:22px;background:rgba(214,228,240,.72)!important;border:1px solid rgba(255,255,255,.75)!important;box-shadow:0 2px 10px rgba(40,60,80,.12);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);display:flex!important;align-items:center;color:#1d1d1d!important}
+.glass[data-kk2] .kk2-back{min-width:43px;padding:0 14px 0 10px!important;gap:6px;justify-content:center;font-size:18px;font-weight:600}.glass[data-kk2] .kk2-back svg{width:22px;height:22px}.glass[data-kk2] .kk2-back b{font-weight:600}
+.glass[data-kk2] .kk2-group{padding:0 6px!important;gap:0}.glass[data-kk2] .kk2-group>button{width:40px;height:40px;display:grid!important;place-items:center;padding:0!important;background:none!important;color:#1d1d1d!important}.glass[data-kk2] .kk2-group svg{width:21px!important;height:21px!important}
+.glass[data-kk2] .chat-page .chat-scroll{padding:118px 0 96px!important}
+.glass[data-kk2] .chat-page .date-pill{background:rgba(0,0,0,.14)!important;color:#fff!important;font-size:12px!important;border-radius:12px!important}
+/* balloons: 16px text, 10px sides, radius 13, 6px apart; theirs white after a 33px photo, mine #fae64c, 17px from the edge */
+.glass[data-kk2] .chat-page .msg{padding:0 17px 0 10px!important;margin:6px 0 0!important;gap:8px!important}
+.glass[data-kk2] .chat-page .msg.kk2-first{margin-top:12px!important}
+.glass[data-kk2] .chat-page .msg .avatar.sm,.glass[data-kk2] .chat-page .msg>span[style*="width:35px"]{width:33px!important;height:33px!important;border-radius:12px!important;flex-shrink:0}
+.glass[data-kk2] .chat-page .sender{font-size:13px!important;color:#38434e!important;margin:0 0 5px 1px!important}
+.glass[data-kk2] .chat-page .balloon{position:relative;background:#fff!important;color:#111!important;font-size:16px!important;line-height:21px!important;padding:6px 11px!important;border-radius:13px!important;max-width:248px}
+.glass[data-kk2] .chat-page .msg.me .balloon{background:#fae64c!important;color:#111!important}
+/* the tail: a pointed hook at the first bubble's top corner, its lower edge a curve (as in the app), not a flat triangle */
+.glass[data-kk2] .chat-page .msg.kk2-first:not(.me) .balloon-wrap:first-of-type .balloon::before,.glass[data-kk2] .chat-page .msg.kk2-first:not(.me) .balloon::before{content:'';position:absolute;left:-7px;top:0;width:20px;height:16px;background:inherit;clip-path:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 16'%3E%3Cpath d='M0 0H20Q14 2 13 14V16H0Z'/%3E%3C/svg%3E") no-repeat 0 0/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 16'%3E%3Cpath d='M0 0H20Q14 2 13 14V16H0Z'/%3E%3C/svg%3E") no-repeat 0 0/100% 100%;transform:scaleX(-1)}
+.glass[data-kk2] .chat-page .msg.me.kk2-first .balloon::before{content:'';position:absolute;right:-7px;top:0;width:20px;height:16px;background:inherit;clip-path:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 16'%3E%3Cpath d='M0 0H20Q14 2 13 14V16H0Z'/%3E%3C/svg%3E") no-repeat 0 0/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 16'%3E%3Cpath d='M0 0H20Q14 2 13 14V16H0Z'/%3E%3C/svg%3E") no-repeat 0 0/100% 100%}
+/* photos in a chat sit without the bubble's white frame or tail */
+.glass[data-kk2] .chat-page .balloon.st-img-balloon,.glass[data-kk2] .chat-page .balloon.st-photo-balloon{padding:0!important;background:none!important;overflow:hidden;border-radius:12px!important}
+.glass[data-kk2] .chat-page .balloon.st-img-balloon::before,.glass[data-kk2] .chat-page .balloon.st-photo-balloon::before{display:none!important}
+/* the unread "1" sits at the bubble's bottom, right above the time, in the app's yellow */
+.glass[data-kk2] .chat-page .balloon-wrap{align-items:flex-end!important}
+.glass[data-kk2] .chat-page .msg-time{display:flex!important;flex-direction:column;justify-content:flex-end;line-height:14px!important}
+.glass[data-kk2] .chat-page .msg.me .msg-time{align-items:flex-end}
+.glass[data-kk2] .chat-page .msg-time .read{color:#f2c200!important;font-size:11px!important;font-weight:700;line-height:13px;margin:0!important}
+.glass[data-kk2] .chat-page .msg-time{font-size:11.5px!important;color:#55606b!important}
+/* composer: 355×47 glass pill, bottom edge 43px up; + and the right buttons are 31px circles */
+.glass[data-kk2] .chat-page .composer{position:absolute!important;left:20px;right:20px;bottom:36px;height:47px;padding:0 8px!important;gap:6px!important;display:flex!important;align-items:center;border-radius:24px!important;background:rgba(215,232,246,.82)!important;border:1px solid rgba(255,255,255,.85)!important;box-shadow:0 2px 12px rgba(40,60,80,.14);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.glass[data-kk2] .chat-page .composer [data-a="attach"]{width:31px!important;height:31px!important;border-radius:50%!important;background:#fff!important;color:#1d1d1d!important;display:grid!important;place-items:center;padding:0!important;flex-shrink:0}
+.glass[data-kk2] .chat-page .composer [data-a="attach"] svg{width:19px;height:19px}
+.glass[data-kk2] .chat-page .composer input{flex:1;min-width:0;height:36px;background:transparent!important;border:0!important;font-size:17px!important;color:#111!important;padding:0 4px!important}
+.glass[data-kk2] .chat-page .composer input::placeholder{color:#8fa0ae}
+.glass[data-kk2] .kk2-cmp{width:31px;height:31px;border-radius:50%;background:#fff;color:#1d1d1d;display:grid;place-items:center;flex-shrink:0}.glass[data-kk2] .kk2-cmp.emo{background:rgba(160,180,198,.45)}.glass[data-kk2] .kk2-cmp svg{width:18px;height:18px}
+.glass[data-kk2] .chat-page .composer .send{display:none!important}
+/* ── profile: full screen #7a848f, X (43px) and the glass group 83px down, 62px photo, name 25px/700 */
+.overlay.kk2-ovl{background:transparent!important;padding:0!important}
+.kk2-profile{position:absolute;inset:0;background:#7a848f;color:#fff;display:flex;flex-direction:column;font-family:-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;z-index:3}
+.kk2-profile header{display:flex;justify-content:space-between;align-items:center;padding:62px 16px 0}
+.kk2-profile .kk2-glass{height:43px;border-radius:22px;background:rgba(200,210,221,.78);border:1px solid rgba(255,255,255,.6);box-shadow:0 2px 10px rgba(0,0,0,.12);display:flex;align-items:center;color:#1d1d1d}
+.kk2-profile .kk2-x{width:43px;justify-content:center;padding:0}.kk2-profile .kk2-x svg{width:22px;height:22px}
+.kk2-profile .kk2-group{padding:0 6px}.kk2-profile .kk2-group>button{width:40px;height:40px;display:grid;place-items:center;background:none;color:#1d1d1d}.kk2-profile .kk2-group svg{width:22px;height:22px}
+.kk2-profile .kk2-pbody{margin-top:auto;padding:0 16px}
+.kk2-profile .avatar{width:62px!important;height:62px!important;border-radius:22px!important;background:#aae0dc!important;display:grid!important;place-items:center;overflow:hidden}.kk2-profile .avatar svg{width:56%;height:56%;color:#fff;fill:#fff}.kk2-profile .avatar img{width:100%;height:100%;object-fit:cover}
+.kk2-profile h2{margin:12px 0 2px;font-size:25px;font-weight:700;color:#fff}.kk2-profile .kk2-pbody>p{margin:0;font-size:16px;color:rgba(255,255,255,.92)}
+.kk2-pbtns{display:flex;align-items:center;margin-top:24px;height:44px;border:1px solid rgba(255,255,255,.5);border-radius:12px}
+.kk2-pbtns>button{flex:1;height:100%;display:flex;align-items:center;justify-content:center;gap:7px;color:#fff;background:none;font-size:15.5px;font-weight:500}.kk2-pbtns svg{width:20px;height:20px}.kk2-pbtns>i{width:1px;height:26px;background:rgba(255,255,255,.45)}
+.kk2-profile .kk2-empty{margin:0;padding:0 0 calc(18vh) 0;height:24vh;display:grid;place-items:center;font-size:15px;color:rgba(255,255,255,.88)}
+/* positions measured against the screenshots: title row centered 88px from the top, pills 137px, room buttons 83px */
+.glass[data-kk2] .detail-kakao-header{padding-top:16px!important}
+.glass[data-kk2="room"]{background:#afc0cf!important}
+.glass[data-kk2] .chat-page>.toolbar{padding-top:4px!important}
+.glass[data-kk2] .chat-page .chat-scroll{padding-top:58px!important}
+.kk2-profile .kk2-pbody{position:absolute;left:0;right:0;top:41.6%;margin:0}
+.kk2-profile .kk2-empty{position:absolute;left:0;right:0;top:78.6%;height:auto;padding:0;transform:translateY(-50%)}
+.glass[data-kk2] .detail-kakao-dock button svg{width:25px!important;height:25px!important}
+/* second pass against the screenshot numbers (title center 88, 전체 57 wide, rows 77 apart, room title centered,
+   button group 125 wide 23 from the right, composer 44 above the bottom and 27 from the right, dock icons from x47) */
+.glass[data-kk2] .detail-kakao-header{padding-top:10px!important}
+.glass[data-kk2] .detail-kakao-chips button{padding:0 14px!important}
+.glass[data-kk2] #chat-list .chat-row,.glass[data-kk2] .kk2-row{min-height:77px;padding:15px 16px!important}
+.glass[data-kk2] .chat-page>.toolbar{padding-right:23px!important;justify-content:space-between}
+.glass[data-kk2] .chat-page>.toolbar h1{position:absolute;left:96px;right:150px;top:4px;height:43px;line-height:43px;pointer-events:none;flex:none}
+.glass[data-kk2] .kk2-group>button{width:37px!important}
+.glass[data-kk2] .chat-page .composer{bottom:44px!important;right:27px!important}
+.glass[data-kk2] .detail-kakao-dock{padding-left:7px!important;padding-right:7px!important}
+.glass[data-kk2] .detail-kakao-header{padding-top:6px!important}.glass[data-kk2] .detail-kakao-chips{padding-top:8px!important}
+.glass[data-kk2] .chat-page>.toolbar h1{left:100px;right:100px}
+.glass[data-kk2] .chat-page .date-pill{display:table!important;margin:18px auto 6px!important;padding:4px 12px!important}
+.glass[data-kk2] .detail-kakao-dock svg{fill:currentColor!important}.glass[data-kk2] .detail-kakao-dock svg :not([stroke]){stroke:none!important}
+/* ── 쇼핑 · 더보기 · 오픈채팅 (light): 16px sides like every other tab, white/#f6f6f6 cards, dark text */
+.glass[data-kk2] .detail-kakao-content:has(.kakao-shopping-shelves),.glass[data-kk2] .detail-kakao-content:has(.kakao-native-pay),.glass[data-kk2] .detail-kakao-content:has(#detail-openchat-empty){padding:0 16px 120px!important}
+.glass[data-kk2] .detail-kakao-content:has(.kakao-shopping-shelves)>.detail-kakao-chips,.glass[data-kk2] .detail-kakao-content:has(.kakao-native-pay)>.detail-kakao-chips,.glass[data-kk2] .detail-kakao-content:has(#detail-openchat-empty)>.detail-kakao-chips{margin:0 -16px}
+.glass[data-kk2] .detail-kakao-chips b{font-size:11px;background:#ffe600;color:#191919;border-radius:6px;padding:2px 5px;font-weight:800}
+.glass[data-kk2] .kakao-shopping-shelves{margin:8px -16px 28px!important;padding:0 16px!important}
+.glass[data-kk2] .kakao-small-shelf{background:#f6f6f6!important;color:#191919!important}
+.glass[data-kk2] .kakao-small-shelf>header{font-size:13px!important}.glass[data-kk2] .kakao-small-shelf>header strong{color:#191919;font-weight:700}
+.glass[data-kk2] .kakao-small-shelf header button{color:#8b8b8b!important;font-size:12px!important}.glass[data-kk2] .kakao-no-recent{color:#8b8b8b;font-size:13px}
+.glass[data-kk2] .kakao-pick-title{color:#191919;font-size:19px!important;font-weight:800!important}
+.glass[data-kk2] .kakao-product-card{background:#fff!important;border:1px solid #eee}
+.glass[data-kk2] .kakao-product-copy{background:#fff!important;color:#191919!important}
+.glass[data-kk2] .kakao-product-copy>small{background:#191919!important;color:#ffe600!important}
+.glass[data-kk2] .kakao-native-shopping .kakao-product-copy h3,.glass[data-kk2] .kakao-product-copy h3{color:#191919!important}
+.glass[data-kk2] .kakao-product-copy>p>b{color:#fff}.glass[data-kk2] .kakao-product-copy>span{color:#8b8b8b!important}.glass[data-kk2] .kakao-product-copy del{color:#b0b0b0}
+.glass[data-kk2] .kakao-native-pay{margin:6px 0 12px!important}
+.glass[data-kk2] .kakao-services-card{background:#f6f6f6!important}
+.glass[data-kk2] .kakao-service-page button{color:#191919!important;font-size:12px!important}
+.glass[data-kk2] .kakao-service-page button>img{filter:brightness(0);opacity:.86}
+.glass[data-kk2] .kakao-service-dots i,.glass[data-kk2] .kakao-service-dots span{background:#c9c9c9}
+.glass[data-kk2] .kakao-native-ad{background:#fff!important;border:1px solid #eee!important;color:#191919}.glass[data-kk2] .kakao-native-ad footer button{border-color:#d4d4d4!important;color:#555!important}
+.glass[data-kk2] .detail-kakao-content .detail-search{background:#f2f2f2!important;color:#8b8b8b!important;border-radius:12px!important;margin:8px 0 6px}
+.glass[data-kk2] .detail-kakao-content .detail-search input{color:#191919!important;background:transparent!important}
+.glass[data-kk2] .detail-kakao-content .detail-empty{color:#8b8b8b!important}
+/* ── 채팅방 answer choices: in the flow above the composer (they covered the last messages), light cards on the room color */
+.glass[data-kk2] .kakao-service-dots button{background:#d0d0d0!important}.glass[data-kk2] .kakao-service-dots button.selected,.glass[data-kk2] .kakao-service-dots button.on{background:#191919!important}
+/* the service / shortcut glyph images are light lines on a dark square: inverted and multiplied they become dark lines on the light card */
+.glass[data-kk2] .kakao-service-page button>img,.glass[data-kk2] .kakao-shopping-shortcuts img{filter:invert(1)!important;mix-blend-mode:multiply;opacity:1!important}
+.glass[data-kk2] .kakao-shopping-shortcuts,.glass[data-kk2] .kakao-wallet-card{background:#f6f6f6!important;color:#191919!important}
+.glass[data-kk2] .kakao-shopping-shortcuts button,.glass[data-kk2] .kakao-shopping-shortcuts span{color:#191919!important}
+.glass[data-kk2] .kakao-wallet-card>button{border-bottom-color:#e6e6e6!important;color:#191919!important}
+.glass[data-kk2] .kakao-local-order{border-bottom-color:#eee!important}.glass[data-kk2] .kakao-local-order small,.glass[data-kk2] .kakao-shelf-sheet .row small,.glass[data-kk2] .kakao-product-detail>p{color:#8b8b8b!important}
+.glass[data-kk2] .kakao-now-title{color:#191919}
+.glass[data-kk2] .kakao-my-bag{border-color:#191919!important;color:#191919}.glass[data-kk2] .kakao-my-bag:before{border-color:#191919!important}
+.glass[data-kk2] .kakao-service-page button>img,.glass[data-kk2] .kakao-shopping-shortcuts img{filter:invert(1) hue-rotate(180deg) brightness(1.17)!important}
+/* sheets opened inside KakaoTalk (product, chat-room drawer, menus) follow the light app */
+.glass[data-kk2] .ios-sheet.dark,.glass[data-kk2] .ios-alert.dark{background:rgba(250,250,250,.97)!important;color:#191919!important}
+.glass[data-kk2] .ios-sheet.dark *:not(button.kakao-gift-button):not(.kakao-gift-button *){color:inherit}
+.glass[data-kk2] .ios-sheet.dark .row,.glass[data-kk2] .ios-sheet.dark button{color:#191919!important;border-color:#e6e6e6!important}
+.glass[data-kk2] .ios-sheet.dark .cancel,.glass[data-kk2] .ios-sheet.dark [data-a="dismiss"]{background:#ececec!important;color:#007aff!important}
+.glass[data-kk2] .ios-sheet.dark small,.glass[data-kk2] .ios-sheet.dark p{color:#8b8b8b!important}
+.glass[data-kk2] .ios-sheet.dark .kakao-gift-button{background:#ffe600!important;color:#191919!important}
+.glass[data-kk2] .ios-sheet.dark svg{color:#191919}
+.glass[data-kk2] .ios-sheet.dark .ios-sheet-x{color:#191919!important;background:rgba(120,120,128,.14)!important}
+.glass[data-kk2] .ios-sheet .avatar{border-radius:12px!important;background:#aae0dc!important;display:grid!important;place-items:center;overflow:hidden}.glass[data-kk2] .ios-sheet .avatar svg{width:56%!important;height:56%!important;color:#fff!important;fill:#fff!important}
+
+/* answer choices: the original dark boxes, now at the end of the chat so they scroll with it (kakao-v2.js moves them there) */
+.glass[data-kk2] #chat-scroll>.suggestions{position:static!important;background:transparent!important;margin:14px 0 0;padding:0 10px 4px!important;max-height:none!important;overflow:visible!important;flex-direction:column!important;gap:8px!important;display:flex!important}
+.glass[data-kk2] #chat-scroll>.suggestions:empty{display:none!important}
+.glass[data-kk2] #chat-scroll>.suggestions button{width:100%!important;background:#27272b!important;color:#fff!important;border:1px solid #444!important;border-radius:16px!important;padding:12px 16px!important;font-size:15px!important;text-align:left!important}
+.glass[data-kk2] .chat-page .chat-scroll{padding-bottom:104px!important}
+.glass[data-kk2] .kk2-svc{display:grid;place-items:center;width:34px;height:34px;color:#191919}.glass[data-kk2] .kk2-svc svg{width:30px;height:30px}
+.glass[data-kk2] .kakao-shopping-shortcuts .kk2-svc svg{width:28px;height:28px}
+.glass[data-kk2] #chat-list.kk2-unread-only .chat-row:not(:has(.unread)){display:none!important}
+.glass[data-kk2] .detail-kakao-header>button svg{stroke-width:2.05}
+/* default profile picture as in the app: a soft mint gradient square with a pale person (head 24% wide, body 45% wide) */
+.glass[data-kk2] .avatar:not(:has(img)):not(.ec-wallet-av),.kk2-profile .avatar:not(:has(img)){position:relative;background:linear-gradient(#b6e7e2,#9ad6cf)!important;box-shadow:inset 0 0 0 1px rgba(70,150,140,.16)}
+.glass[data-kk2] .avatar:not(:has(img)):not(.ec-wallet-av) svg,.kk2-profile .avatar:not(:has(img)) svg{display:none!important}
+.glass[data-kk2] .avatar:not(:has(img)):not(.ec-wallet-av)::before,.kk2-profile .avatar:not(:has(img))::before{content:'';position:absolute;left:50%;top:26%;width:24%;height:24%;margin-left:-12%;border-radius:50%;background:rgba(255,255,255,.72)}
+.glass[data-kk2] .avatar:not(:has(img)):not(.ec-wallet-av)::after,.kk2-profile .avatar:not(:has(img))::after{content:'';position:absolute;left:50%;top:56%;width:45%;height:20%;margin-left:-22.5%;border-radius:50% 50% 45% 45%/70% 70% 30% 30%;background:rgba(255,255,255,.72)}
+/* someone is typing: a white balloon with three grey dots, at the place their next balloon will be */
+.glass[data-kk2] .chat-page .typing{display:inline-flex!important;align-items:center;gap:4px;margin:6px 0 0 51px!important;padding:12px 14px!important;background:#fff!important;border-radius:13px!important}
+.glass[data-kk2] .chat-page .typing i{width:6px!important;height:6px!important;background:#b9c0c6!important}
+/* a picked answer is in the composer: the send button replaces # and the voice button, like when typing in the app */
+.glass[data-kk2] .chat-page .composer:has(input:not(:placeholder-shown)) .kk2-cmp:not(.emo){display:none!important}
+.glass[data-kk2] .chat-page .composer:has(input:not(:placeholder-shown)) .send{display:grid!important;place-items:center;width:34px;height:34px;border-radius:50%;background:#fae64c!important;color:#191919!important;border:0!important;font-size:18px;font-weight:700;padding:0!important;flex-shrink:0}
+/* ad slot under the chips: #f2f2f2 card, 98px high, 16px sides, a phrase · the art · a phrase, sponsor + AD in the corner */
+.glass[data-kk2] .kk2-ad{position:relative;display:flex!important;align-items:center;justify-content:center;gap:10px;width:calc(100% - 32px)!important;height:98px!important;margin:4px 16px 8px!important;padding:0 14px!important;border-radius:18px!important;background:#f2f2f2!important;border:0!important;color:#3a3a3a!important;text-align:center}
+.glass[data-kk2] .kk2-ad-txt{flex:1;font-size:17px;font-weight:800;letter-spacing:-.4px;line-height:1.25;word-break:keep-all}
+.glass[data-kk2] .kk2-ad-art{width:68px;height:68px;flex-shrink:0;font-style:normal}.glass[data-kk2] .kk2-ad-art svg{width:100%;height:100%}
+.glass[data-kk2] .kk2-ad-tag{position:absolute;top:7px;right:8px;display:flex;align-items:center;gap:4px}.glass[data-kk2] .kk2-ad-tag small{font-size:9.5px;font-weight:700;color:#555}
+.glass[data-kk2] .kk2-ad-tag b{width:22px;height:22px;border-radius:50%;background:#fff;color:#666;font-size:9px;font-weight:800;display:grid;place-items:center}
+/* pay bar as in the app */
+.glass[data-kk2] .kakao-native-pay{background:#f8e451!important;border-radius:18px!important;min-height:54px;padding:0 17px!important}
+.glass[data-kk2] .kakao-native-pay>strong{font-size:19px!important}.glass[data-kk2] .kakao-native-pay>b{font-size:18px!important;font-weight:800}
+.glass[data-kk2] .kakao-native-pay nav{gap:14px!important;font-size:15px!important}.glass[data-kk2] .kakao-native-pay nav button{font-size:15px!important;color:#191919!important;display:inline-flex;align-items:center;gap:4px}
+.glass[data-kk2] .kakao-native-pay nav button+button{border-left-color:#e2cc3c!important;padding-left:14px!important}.glass[data-kk2] .kakao-native-pay nav svg{width:17px;height:17px}
+/* 더보기 big ad: a drawn banner in place of the picture (same height), the footer as before */
+.glass[data-kk2] .kk2-nad-hero{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%!important;height:168px!important;padding:0!important;border:0!important;border-radius:0!important;color:#fff!important}
+.glass[data-kk2] .kk2-nad-hero.ruki{background:linear-gradient(135deg,#2b2d33,#4a3f3a)!important}.glass[data-kk2] .kk2-nad-hero.tws{background:linear-gradient(135deg,#bfe3ff,#e9f4ff)!important;color:#1d3a5c!important}
+.glass[data-kk2] .kk2-nad-art{width:72px;height:72px;font-style:normal}.glass[data-kk2] .kk2-nad-art svg{width:100%;height:100%}
+.glass[data-kk2] .kk2-nad-hero b{font-size:18px;font-weight:800;letter-spacing:-.3px}.glass[data-kk2] .kk2-nad-hero small{font-size:13px;opacity:.85}
+.glass[data-kk2] .kakao-now-title{display:none!important}
+.glass[data-kk2] button.kk2-bday{cursor:pointer}
+.kk2-bday-page{position:absolute;inset:0;background:#fff;color:#191919;display:flex;flex-direction:column;z-index:3;font-family:-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif}
+.kk2-bday-page header{display:flex;align-items:center;justify-content:space-between;padding:58px 16px 8px}.kk2-bday-page header h1{margin:0;font-size:18px;font-weight:700}.kk2-bday-page header span{width:32px}
+.kk2-bd-back{width:32px;height:32px;display:grid;place-items:center;background:none;border:0;color:#191919;padding:0}.kk2-bd-back svg{width:22px;height:22px}
+.kk2-bd-body h3{margin:18px 16px 4px;font-size:14px;font-weight:700;color:#191919}
+.kk2-bday-page .kk2-row{display:flex;align-items:center;gap:12px;padding:12px 16px;min-height:72px}
+.kk2-bday-page .avatar{width:47px!important;height:47px!important;border-radius:17px!important;position:relative;background:linear-gradient(#b6e7e2,#9ad6cf)!important;flex-shrink:0;overflow:hidden}
+.kk2-bday-page .avatar svg{display:none}.kk2-bday-page .avatar::before{content:'';position:absolute;left:50%;top:26%;width:24%;height:24%;margin-left:-12%;border-radius:50%;background:rgba(255,255,255,.72)}
+.kk2-bday-page .avatar::after{content:'';position:absolute;left:50%;top:56%;width:45%;height:20%;margin-left:-22.5%;border-radius:50% 50% 45% 45%/70% 70% 30% 30%;background:rgba(255,255,255,.72)}
+.kk2-bday-page .kk2-copy{flex:1;display:flex;flex-direction:column;gap:3px}.kk2-bday-page .kk2-copy strong{font-size:16.5px;font-weight:600}.kk2-bday-page .kk2-copy small{font-size:14px;color:#8b8b8b}
+.kk2-bd-dd{font-style:normal;font-size:13px;font-weight:700;color:#ff4b3e;margin-right:2px}
+.kk2-bd-gift{height:32px;padding:0 12px;border-radius:16px;border:1px solid #e3e3e3;background:#fff;color:#191919;font-size:13px;font-weight:600}
+.kk2-bd-empty{margin:10px 16px;color:#8b8b8b;font-size:14px}
+/* pay bar, measured on the reference (1206 px ÷ 3): 54 high, corner 12, icon+pay+0원 19px bold with 8px between, menu 16px regular,
+   13px short dividers centred between items, 19px right padding */
+.glass[data-kk2] .kakao-native-pay{border-radius:12px!important;padding:0 19px 0 17px!important;gap:0!important}
+.glass[data-kk2] .kakao-native-pay>strong{font-size:19.5px!important;font-weight:800!important;letter-spacing:-.6px;gap:2px}
+.glass[data-kk2] .kakao-native-pay>strong svg{width:15px!important;height:15px!important}
+.glass[data-kk2] .kakao-native-pay>b{margin-left:8px;font-size:19px!important;font-weight:800!important}
+.glass[data-kk2] .kakao-native-pay nav{gap:0!important}
+.glass[data-kk2] .kakao-native-pay nav button{font-size:16px!important;font-weight:400!important;padding:0 12.5px!important;position:relative}
+.glass[data-kk2] .kakao-native-pay nav button:last-child{padding-right:0!important}
+.glass[data-kk2] .kakao-native-pay nav button+button{border-left:0!important}
+.glass[data-kk2] .kakao-native-pay nav button+button::before{content:'';position:absolute;left:0;top:50%;width:1px;height:13px;margin-top:-6.5px;background:#e4cf43}
+.glass[data-kk2] .kakao-native-pay nav svg{width:15px!important;height:15px!important;margin-right:2px}
+/* second pass from the reference widths (÷3): "pay" 22px wide, "0원" 22px wide 8px after it, 송금 23px wide (≈13.5px text), icons 13px */
+.glass[data-kk2] .kakao-native-pay>strong{font-size:17px!important;letter-spacing:-.9px}
+.glass[data-kk2] .kakao-native-pay>strong svg{width:13px!important;height:13px!important;margin-right:3px}
+.glass[data-kk2] .kakao-native-pay>b{font-size:15px!important}
+.glass[data-kk2] .kakao-native-pay nav button{font-size:13.5px!important;padding:0 12.5px!important}
+.glass[data-kk2] .kakao-native-pay nav svg{width:13px!important;height:13px!important;margin-right:4px}
+.glass .kakao-product-detail .lab-heart{position:static!important;inset:auto!important;width:40px!important;height:40px!important;background:none!important;box-shadow:none!important;color:#191919!important}
+.glass .kakao-product-detail .lab-heart svg{width:26px!important;height:26px!important}
+.glass .kakao-product-detail .lab-price-row strong{font-size:27px}
+.glass[data-kk2] .ios-sheet .kakao-gift-button.lab-buy{background:#191919!important;color:#fff!important}
+/* answer choices as before the new KakaoTalk screen: a dark panel under the chat (the chat gets shorter), the buttons scrolling
+   inside it; the composer keeps its look and sits on the panel's bottom band (a border, so the buttons never scroll under it) */
+.glass[data-kk2] .chat-page>.suggestions:not(:empty){position:static!important;box-sizing:border-box;background:#afc0cf!important;border-bottom:99px solid #afc0cf!important;border-top:1px solid rgba(0,0,0,.06)!important;max-height:calc(42% + 99px)!important;overflow-y:auto!important;padding:8px 10px!important;margin:0!important}
+/* short screens: the answers left about one bubble of the chat; they now keep at most what leaves the chat 240px (never less than 30%) */
+.glass[data-kk2] .chat-page>.suggestions:not(:empty){max-height:calc(max(30%, 100% - 344px) + 99px)!important;overscroll-behavior:contain}
+.glass[data-kk2] .chat-page>.suggestions:not(:empty)>button{flex-shrink:0}
+.glass[data-kk2] .chat-page>.suggestions:not(:empty) button{background:rgba(255,255,255,.92)!important;border:0!important;color:#111!important;box-shadow:0 1px 2px rgba(0,0,0,.08)!important}
+.glass[data-kk2] .chat-page:has(>.suggestions:not(:empty)) #chat-scroll{padding-bottom:12px!important}
+/* with no choices the empty choice bar is gone (it stayed as a 16px dark strip under the chat) and the chat colour runs to the bottom */
+.glass[data-kk2] .chat-page>.suggestions:empty{display:none!important}
+.glass[data-kk2] .chat-page.kk2-page{background:#afc0cf!important}
+/* the tail is drawn under the bubble's text: its part inside the bubble covered the first letter of the first message */
+.glass[data-kk2] .chat-page .balloon{isolation:isolate}
+.glass[data-kk2] .chat-page .msg.kk2-first .balloon::before{z-index:-1}
+
+/* the tail takes the bubble's own colour (browsers that darken pages by themselves recoloured the bubble but left a white or yellow tail) */
+:root{color-scheme:only light}

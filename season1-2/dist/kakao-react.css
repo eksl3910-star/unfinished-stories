@@ -1,0 +1,35 @@
+/* KakaoTalk reactions and message menu (dark) */
+#chat-scroll .balloon{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;transition:transform .15s ease}
+#chat-scroll .balloon.kk-held{transform:scale(.97)}
+.kk-reacts{display:flex;gap:6px;margin-top:5px}
+.msg.me .kk-reacts{justify-content:flex-end}
+.kk-pill{display:inline-flex!important;align-items:center;gap:5px;height:30px;padding:0 11px 0 9px!important;border-radius:15px!important;background:#4a4a4c!important;color:#fff!important;font-size:15px}
+.kk-pill b{font-size:13.5px;font-weight:500}
+.kk-pill.pop{animation:kk-pop .38s cubic-bezier(.3,1.6,.5,1)}
+@keyframes kk-pop{0%{transform:scale(.4);opacity:0}100%{transform:none;opacity:1}}
+.kk-add{width:30px;height:30px;border-radius:50%!important;background:#2c2c2e!important;color:#fff!important;display:grid!important;place-items:center}
+.kk-add svg{width:19px;height:19px}
+.kk-check{display:inline-grid;width:1.15em;height:1.15em;vertical-align:-.15em}.kk-check svg{width:100%;height:100%}
+.kk-menu-overlay{background:transparent!important;animation:none}
+.kk-dim{position:absolute;inset:0;background:#000a;animation:kk-fade .16s ease}
+@keyframes kk-fade{from{opacity:0}}
+.kk-lift{position:absolute;z-index:2;pointer-events:none;display:flex}
+.kk-lift.me{justify-content:flex-end}
+.kk-lift .balloon{animation:kk-lift .18s ease}
+@keyframes kk-lift{from{transform:scale(.97)}}
+.kk-stack{position:absolute;z-index:3;display:flex;flex-direction:column;gap:8px;transform-origin:50% 100%;animation:kk-in .2s cubic-bezier(.2,.9,.3,1.15)}
+.kk-stack.below{flex-direction:column-reverse;transform-origin:50% 0}
+@keyframes kk-in{from{opacity:0;transform:scale(.88)}}
+.kk-out .kk-stack{animation:kk-outk .14s ease forwards}.kk-out .kk-dim{animation:kk-fadeout .14s ease forwards}
+@keyframes kk-outk{to{opacity:0;transform:scale(.92)}}@keyframes kk-fadeout{to{opacity:0}}
+.kk-menu{background:#2c2c2e;border-radius:16px;overflow:hidden}
+.kk-menu>button{display:flex!important;align-items:center;justify-content:space-between;width:100%;height:46px;padding:0 18px!important;color:#fff!important;font-size:16px;border-bottom:1px solid #ffffff14!important;transition:background .12s}
+.kk-menu>button:last-child{border-bottom:0!important}
+.kk-menu>button:active{background:#3a3a3c!important}
+.kk-menu>button svg{width:22px;height:22px}
+.kk-menu>button.danger{color:#ff7a59!important}
+.kk-bar{display:flex;align-items:center;justify-content:space-between;background:#2c2c2e;border-radius:16px;padding:8px 10px}
+.kk-bar>button{width:38px;height:38px;display:grid!important;place-items:center;font-size:27px;line-height:1;border-radius:50%!important;transition:transform .15s cubic-bezier(.3,1.6,.5,1)}
+.kk-bar>button:active{transform:scale(1.25)}
+.kk-bar>button.on{background:#ffffff26!important}
+.kk-bar .kk-more svg{width:30px;height:30px}

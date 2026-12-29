@@ -1,0 +1,25 @@
+{
+  "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json",
+  "name": "three-unfinished-stories",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-05-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "ai": { "binding": "AI" },
+  "r2_buckets": [ { "binding": "MEDIA", "bucket_name": "tus-media" } ],
+  "d1_databases": [ { "binding": "STATS", "database_name": "tus-stats", "database_id": "00000000-0000-0000-0000-000000000000" } ],
+  "ratelimits": [
+    { "name": "UNDERSTAND_LIMITER", "namespace_id": "3911", "simple": { "limit": 40, "period": 60 } },
+    { "name": "SEARCH_LIMITER", "namespace_id": "3910", "simple": { "limit": 30, "period": 60 } },
+    { "name": "REPORT_LIMITER", "namespace_id": "3912", "simple": { "limit": 6, "period": 60 } },
+    { "name": "BEAT_LIMITER", "namespace_id": "3913", "simple": { "limit": 12, "period": 60 } },
+    { "name": "BEAT_NEW_LIMITER", "namespace_id": "3915", "simple": { "limit": 2, "period": 60 } },
+    { "name": "ADMIN_LIMITER", "namespace_id": "3914", "simple": { "limit": 10, "period": 60 } }
+  ],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  }
+}

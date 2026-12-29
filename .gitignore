@@ -1,0 +1,22 @@
+node_modules/
+.wrangler/
+.dev.vars*
+.env*
+.s2-secret
+.admin-key.txt
+*.log
+.DS_Store
+
+# 만들어지는 파일
+season1-2/dist/index.html
+season1-2/dist/dev2.html
+season1-2/dist/app.*.js
+season1-2/dist/app.*.css
+season1-2/dist/app2.*.js
+season3/dist/
+
+# 직접 준비하는 미디어(라이선스가 없는 자료를 실수로 올리지 않게)
+season1-2/dist/assets/
+season3/public/assets/
+season3/public/s3img/
+season3/public/icons/

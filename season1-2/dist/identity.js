@@ -1,0 +1,9 @@
+/* Local, deterministic player account names; no translation or account API. */
+/* state.name may carry an invisible word joiner (kk-custom.js keeps the player's name out of the character renaming): the name is
+   measured without it, and the result gets it back */
+function playerGivenName(){const r=playerGivenPlain();try{return window.TUS_CAST?.mark?window.TUS_CAST.mark(r):r;}catch(e){return r;}}
+function playerGivenPlain(){const full=String(state.name||'').replace(/⁠/g,'').trim();if(state.familyName&&full)return full.replace(/\s+/g,'');if(/^[a-z]+\s+[a-z]/i.test(full))return full.split(/\s+/)[0];const name=full.replace(/\s+/g,'');const compound=['남궁','황보','제갈','선우','서문','독고','사공','동방'];if(name.length>=4&&compound.some(s=>name.startsWith(s)))return name.slice(2);if(name.length>=3&&/^[김이박최정강조윤장임한오서신권황안송전홍유고문양손배백허남심노하곽성차주우구민진지엄채원천방공현함변염여추도소석선설마길연위표명기반왕금옥육인맹제모탁국어은편용]/.test(name))return name.slice(1);return name||'user';}
+function romanizePlayerName(value){const onset=['g','kk','n','d','tt','r','m','b','pp','s','ss','','j','jj','ch','k','t','p','h'],vowel=['a','ae','ya','yae','eo','e','yeo','ye','o','wa','wae','oe','yo','u','wo','we','wi','yu','eu','ui','i'],coda=['','k','k','ks','n','nj','nh','t','l','lk','lm','lb','ls','lt','lp','lh','m','p','ps','t','t','ng','t','t','k','t','p','h'];let result='';for(const char of value.normalize('NFKC')){const n=char.charCodeAt(0)-0xac00;if(n>=0&&n<11172)result+=onset[Math.floor(n/588)]+vowel[Math.floor(n%588/28)]+coda[n%28];else result+=char.toLowerCase().replace(/[^a-z0-9]/g,'');}return result||'user';}
+function playerId(){return romanizePlayerName(playerGivenName())+String(state.birthday||'0000').replace(/\D/g,'').slice(-4).padStart(4,'0');}
+function playerEmail(){return playerId()+'@icloud.com';}
+function playerIdentityText(text){return String(text).replaceAll('my_private_account',playerId()).replaceAll('my.room@icloud.com',playerEmail()).replaceAll('my_account@icloud.com',playerEmail());}

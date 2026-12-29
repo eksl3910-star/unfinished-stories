@@ -1,0 +1,671 @@
+/* Story layer: reply choices in chats, incoming / in-call screen, lock-screen notification stacks */
+.st-choices:empty{display:none}
+.st-choices{display:flex!important;flex-direction:column;gap:6px;padding:8px 10px!important;max-height:42%;overflow-y:auto}
+.st-choices button{text-align:left;white-space:normal;line-height:1.4;padding:10px 14px!important;border-radius:16px!important;font-size:14px}
+.st-more{display:block;font-style:normal;font-size:12px;opacity:.6;margin-top:2px}
+#st-call{position:absolute;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;color:#fff;background:radial-gradient(ellipse at 50% 20%,#4a4f63,#1b1d27 60%,#0d0e14);font-family:-apple-system,'Apple SD Gothic Neo',sans-serif;animation:st-call-in .35s cubic-bezier(.25,.8,.25,1)}
+@keyframes st-call-in{from{transform:translateY(-6%);opacity:0}}
+.st-call-top{margin-top:96px;text-align:center}.st-call-top small{font-size:15px;color:#ffffffb0}.st-call-top h2{font-size:34px;font-weight:400;margin:6px 0 0;letter-spacing:-.5px}
+.st-call-actions{margin-top:auto;margin-bottom:90px;display:grid;grid-template-columns:repeat(2,76px);column-gap:110px;row-gap:8px;justify-items:center;text-align:center;font-size:13px}
+.st-call-actions span{grid-row:2}
+#st-call .st-red,#st-call .st-green{width:76px;height:76px;border-radius:50%;border:0;display:grid;place-items:center;color:#fff}
+#st-call .st-red{background:#ff3b30}#st-call .st-red svg{transform:rotate(135deg)}
+#st-call .st-green{background:#34c759}
+#st-call svg{width:32px;height:32px;fill:#fff;stroke:none}
+.ringing .st-green{animation:st-ring 1.3s infinite}
+@keyframes st-ring{0%,100%{transform:none}10%,30%{transform:rotate(-12deg)}20%,40%{transform:rotate(12deg)}50%{transform:none}}
+.st-captions{margin-top:34px;width:100%;padding:0 26px;display:flex;flex-direction:column;gap:10px;flex:1;overflow-y:auto;box-sizing:border-box}
+.st-captions p{margin:0;font-size:16px;line-height:1.5;max-width:86%}
+.st-captions p.them{color:#fff}.st-captions p.me{align-self:flex-end;color:#9fd0ff;text-align:right}
+.st-call-choices{width:100%;padding:0 18px;display:flex;flex-direction:column;gap:8px;box-sizing:border-box;margin-bottom:14px}
+.st-call-choices button{background:#ffffff1f;border:0;color:#fff;border-radius:16px;padding:12px 14px;font:inherit;font-size:14.5px;text-align:left;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.st-call-end{margin-bottom:60px}
+/* Weverse official notice */
+.st-notice{padding:18px 18px 40px}.st-notice h2{font-size:19px;line-height:1.4;margin:0 0 6px}
+.st-notice-meta{color:#8e8e93;font-size:13px;margin:0 0 18px;padding-bottom:14px;border-bottom:1px solid #00000014}
+.st-notice-body{font-size:15px;line-height:1.75;color:#222}
+/* Safari in-game news */
+.st-safari{background:#fff;color:#111}
+.st-safari-scroll{padding:14px 16px 140px;overflow-y:auto}
+.st-serp-tab{display:flex;gap:18px;font-size:14px;color:#777;border-bottom:1px solid #eee;padding-bottom:10px;margin:4px 0 6px}.st-serp-tab b{color:#111;border-bottom:2px solid #111;padding-bottom:8px}
+.st-serp h3{font-size:16px;margin:16px 0 6px}
+.st-safari .st-serp-item{display:flex;flex-direction:column;gap:4px;width:100%;text-align:left;padding:12px 0;border-bottom:1px solid #f0f0f0;background:none;border-radius:0}
+.st-serp-item small{color:#5f6368;font-size:12px}.st-serp-item b{color:#1a0dab;font-size:16px;line-height:1.35}.st-serp-item span{color:#4d5156;font-size:13px;line-height:1.5}
+.st-serp-chips{display:flex;flex-wrap:wrap;gap:8px}.st-serp-chips button{background:#f1f3f4;border:0;border-radius:16px;padding:7px 12px;font-size:13px;color:#111}
+.st-article .st-outlet{font-weight:800;color:#c4161c;font-size:14px;margin:0 0 8px;letter-spacing:-.3px}
+.st-article h1{font-size:21px;line-height:1.38;margin:0 0 10px;letter-spacing:-.5px}
+.st-byline{color:#888;font-size:12.5px;margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid #eee}
+.st-article p{font-size:16px;line-height:1.75;margin:0 0 14px;color:#222}
+.st-photo-slot{aspect-ratio:16/10;background:#e9e9ec;border-radius:4px;margin-bottom:14px}
+.st-copy{font-size:12px!important;color:#999!important}
+.st-comments,.st-related{border-top:8px solid #f4f4f6;margin:0 -16px;padding:14px 16px}
+.st-comments h3,.st-related h3{font-size:15px;margin:0 0 8px}
+.st-comment{padding:10px 0;border-bottom:1px solid #f0f0f0}.st-comment b{font-size:13px}.st-comment p{margin:4px 0;font-size:14.5px;line-height:1.5}.st-comment small{color:#888}
+.st-related button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #f0f0f0;padding:11px 0;font-size:14.5px;line-height:1.45;color:#111}
+/* Messages: my bubbles, reply choices, typing */
+.sms2-bubble.mine{align-self:flex-end;background:#0b84fe}.sms2-bubble.mine:before{left:auto;right:-5px;background:#0b84fe;border-bottom-right-radius:0;border-bottom-left-radius:13px}.sms2-bubble.mine:after{left:auto;right:-9px;border-bottom-right-radius:0;border-bottom-left-radius:9px}
+.sms2-choices{position:absolute;left:0;right:0;bottom:70px;padding:8px 14px;display:flex;flex-direction:column;gap:6px;background:linear-gradient(transparent,#000 18%)}
+
+.sms2-choices{max-height:max(34%,calc(100% - 448px));overflow-y:auto;overscroll-behavior:contain}.sms2-choices button{flex-shrink:0}
+.sms2-choices button{background:#1c1c1e;color:#0b84fe;border:1px solid #2c2c2e;border-radius:18px;padding:10px 14px;font:inherit;font-size:14.5px;text-align:left}
+.sms2-typing{display:inline-flex;gap:4px;background:#262628;border-radius:18px;padding:12px 14px}.sms2-typing i{width:7px;height:7px;border-radius:50%;background:#8e8e93;animation:pulse 1s infinite}.sms2-typing i:nth-child(2){animation-delay:.15s}.sms2-typing i:nth-child(3){animation-delay:.3s}
+.st-safari.detail-safari{background:#fff}
+.screen .st-safari .st-safari-scroll{background:#fff!important;color:#111!important;opacity:1!important;filter:none!important}
+.screen .st-safari .st-article p{color:#222!important}.screen .st-safari .st-article h1{color:#111!important}.screen .st-safari .st-byline{color:#888!important}
+.screen .st-safari .st-serp-item b{color:#1a0dab!important}.screen .st-safari .st-comment p{color:#222!important}.screen .st-safari .st-related button{color:#111!important}
+/* Instagram A/B */
+.ig-slot{width:100%;height:100%;min-height:100%;aspect-ratio:1;background:#e7e7ea}
+.ig-post-media .ig-slot{aspect-ratio:4/5}
+.ig-lock{display:inline-block;width:13px;height:15px;margin-right:5px;vertical-align:-1px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10V7a5 5 0 0 1 10 0v3h1.5v12h-13V10Zm2 0h6V7a3 3 0 0 0-6 0Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10V7a5 5 0 0 1 10 0v3h1.5v12h-13V10Zm2 0h6V7a3 3 0 0 0-6 0Z'/%3E%3C/svg%3E") center/contain no-repeat}
+.ig-profile-header h1[data-a]{cursor:pointer}
+.ig-switch-sheet{display:flex;flex-direction:column;padding:6px 0 10px}
+.ig-switch-row{display:flex;align-items:center;gap:12px;width:100%;padding:10px 18px;background:none;border:0;font:inherit;font-size:15px;text-align:left;color:inherit}
+.ig-switch-row>span:not(.ig-avatar){flex:1}.ig-switch-row .ig-avatar{width:44px;height:44px}
+.ig-radio{width:22px;height:22px;border-radius:50%;border:2px solid #c7c7cc}.ig-radio.on{border:7px solid #0095f6}
+.ig-plus{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid #dbdbdb;font-size:24px;margin-right:12px}
+/* image files in Files */
+.st-file-image{display:grid;place-items:center;padding:20px;background:#000}
+.st-file-slot{width:70%;aspect-ratio:3/4;background:#2c2c2e;border-radius:4px}
+.st-file-slot.four{width:42%;aspect-ratio:1/3;display:grid;grid-template-rows:repeat(4,1fr);gap:6px;padding:8px;background:#f4f1ea}
+.st-file-slot.four i{background:#d8d4cc}
+.sum-empty{color:#b5b5b8}
+/* overnight + ending title */
+.st-sleep{position:absolute;inset:0;z-index:95;background:#000;opacity:0;transition:opacity .9s;pointer-events:none}.st-sleep.on{opacity:1;pointer-events:auto}
+.st-ending{position:absolute;inset:0;z-index:96;background:#000;display:grid;place-items:center;opacity:0;transition:opacity 1.4s}.st-ending.on{opacity:1}
+.st-ending p{color:#fff;font-size:22px;letter-spacing:.02em;font-weight:500;opacity:0;transition:opacity 1.6s .9s}.st-ending.on p{opacity:1}
+/* X ready statements */
+.x-presets{display:flex;flex-direction:column;gap:8px;padding:6px 0 16px}.x-presets button{text-align:left;background:#16181c!important;border:1px solid #2f3336!important;border-radius:14px;padding:10px 12px!important;font-size:14px;line-height:1.45;color:#e7e9ea!important}
+/* shared album + memo screenshot */
+.st-shared-card{display:flex;flex-direction:column;gap:4px;text-align:left}.st-shared-cover{display:block;width:150px;height:150px;border-radius:10px;background:#3a3a3c}.st-shared-cover.memo{background:#fbfbf7}
+.st-shared-meta{color:#8e8e93;font-size:13px;padding:4px 16px 10px;margin:0}
+.st-gray-thumb,.st-gray-photo{display:block;width:100%;height:100%;aspect-ratio:1;background:#3a3a3c}.st-gray-photo{aspect-ratio:3/4;width:80%;margin:auto}
+.st-memo-thumb{display:flex;flex-direction:column;gap:5px;width:100%;height:100%;aspect-ratio:1;background:#fbfbf7;padding:14% 12%;box-sizing:border-box}.st-memo-thumb i{display:block;height:5px;background:#d9d9d4;border-radius:2px}.st-memo-thumb i:first-child{width:45%;height:7px;background:#bdbdb7}
+.st-memo-thumb.big,.st-gray-thumb.big{width:150px;height:150px;border-radius:12px}
+.st-photo-balloon{padding:0!important;background:none!important;overflow:hidden;border-radius:12px!important}
+.st-shared-stage{display:grid;place-items:center;padding:10px}
+.st-memo-shot{width:82%;aspect-ratio:9/19.5;background:#fbfbf7;color:#1c1c1e;border-radius:10px;padding:12px 16px;box-sizing:border-box;font-family:-apple-system,'Apple SD Gothic Neo',sans-serif;overflow:hidden;text-align:left}
+.st-memo-status{display:flex;justify-content:space-between;font-size:11px;margin-bottom:8px}.st-memo-top{display:flex;justify-content:space-between;color:#e5a00d;font-size:12px;margin-bottom:12px}
+.st-memo-shot h3{font-size:17px;margin:0 0 10px}.st-memo-shot p{font-size:11.5px;line-height:1.6;margin:0 0 8px}.st-memo-sign{text-align:right;color:#666}
+.st-share-app{display:flex;align-items:center;gap:8px;font-size:13px;color:#888;margin:0 0 6px}.st-share-app .app-icon{width:24px;height:24px}
+.st-shared-stage{padding-top:64px!important;padding-bottom:70px!important}.st-memo-status b{font-size:12px}
+/* real images */
+.x-grid4.x-real span{overflow:hidden}.x-grid4.x-real img{width:100%;height:100%;object-fit:cover;display:block}
+.st-photo-slot img{width:100%;height:100%;object-fit:cover;display:block;border-radius:4px}
+.st-shared-img{display:block;width:100%;height:100%;aspect-ratio:1;object-fit:cover}
+.st-shared-full{display:block;max-width:92%;max-height:72vh;margin:auto;object-fit:contain}
+.st-shared-cover img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+img.st-gray-thumb.big{object-fit:cover}
+.ss-follower{display:flex;align-items:center;gap:12px;padding:8px 16px}.ss-follower>span{flex:1;display:flex;flex-direction:column}.ss-follower small{color:#8e8e8e}
+.ss-remove{background:#efefef;border:0;border-radius:8px;padding:6px 14px;font:inherit;font-size:13.5px;font-weight:600;color:#000}
+/* reply suggestions fill the input; send turns yellow only when there is text */
+.st-choices button.picked{box-shadow:inset 0 0 0 2px #0a84ff!important}
+.chat-page .composer:not(.ready) .send{background:#ececec;color:#b5b5b5}
+.st-choices button{white-space:pre-line}
+/* photo / link bubbles in KakaoTalk */
+.balloon.st-img-balloon{padding:0!important;background:none!important;overflow:hidden;border-radius:12px}
+.st-chat-img{display:block;width:180px;max-height:260px;object-fit:cover;border-radius:12px}
+.balloon.st-link-balloon{padding:0!important;overflow:hidden;max-width:220px}
+.st-link-url{display:block;padding:8px 10px;color:#1a5fb4;word-break:break-all;font-size:13px}
+.st-link-card{display:block;padding:8px 10px;border-top:1px solid #eee;background:#fafafa}
+.st-link-card b{display:block;font-size:13px;color:#111}.st-link-card small{color:#888;font-size:11px}
+/* screenshots */
+.shot-flash{position:absolute;inset:0;z-index:300;background:#fff;pointer-events:none;animation:shot-flash .45s ease-out forwards}
+@keyframes shot-flash{from{opacity:.95}to{opacity:0}}
+.shot-thumb{position:absolute;left:14px;bottom:28px;z-index:299;width:92px;height:196px;padding:0!important;border-radius:12px;overflow:hidden;border:3px solid #fff!important;box-shadow:0 8px 26px #0007;background:#000!important;animation:shot-in .35s cubic-bezier(.2,.9,.3,1.1);transition:transform .35s,opacity .35s}
+.shot-thumb.out{transform:translateX(-140px);opacity:0}
+@keyframes shot-in{from{transform:scale(1.9) translate(30%,-40%);opacity:.4}}
+.shot-thumb .shot-fill{width:100%;height:100%}
+.shot-fill{background:#000}
+.shot-glyph{display:block;width:30px;height:30px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round'%3E%3Cpath d='M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2'/%3E%3Ccircle cx='12' cy='12' r='3.2'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round'%3E%3Cpath d='M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2'/%3E%3Ccircle cx='12' cy='12' r='3.2'/%3E%3C/svg%3E") center/contain no-repeat}
+.x-sheet-title{margin:4px 20px 10px;font-weight:700;font-size:17px}
+
+/* in-call buttons (iOS): 3 x 2 grid, toggles turn white */
+#st-call.in-call{display:flex;flex-direction:column;align-items:center}
+.cg-grid{margin-top:auto;margin-bottom:64px;display:grid;grid-template-columns:repeat(3,78px);column-gap:26px;row-gap:22px;justify-items:center}
+.cg-cell{display:flex;flex-direction:column;align-items:center;gap:7px}
+.cg-cell small{font-size:13px;color:#fff}
+.cg-btn{width:76px;height:76px;border-radius:50%!important;border:0;display:grid!important;place-items:center;color:#fff;background:#ffffff2e!important;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.cg-btn svg{width:32px;height:32px}
+.cg-btn.on{background:#fff!important;color:#1c1c1e}
+.cg-btn.dim{opacity:.45}
+.cg-grid .st-red,.cg-padfoot .st-red{width:76px;height:76px}
+.cg-padding .st-captions,.cg-padding .st-call-choices{display:none}
+.cg-pad{margin-top:auto;margin-bottom:54px;display:flex;flex-direction:column;align-items:center;width:100%}
+.cg-digits{min-height:38px;margin:0 0 14px;font-size:32px;letter-spacing:2px;color:#fff}
+.cg-keys{display:grid;grid-template-columns:repeat(3,76px);column-gap:26px;row-gap:16px}
+.cg-key{width:76px;height:76px;border-radius:50%!important;border:0;background:#ffffff2e!important;color:#fff;display:grid!important;place-items:center}
+.cg-key b{font-size:32px;font-weight:400}
+.cg-padfoot{display:grid;grid-template-columns:repeat(3,76px);column-gap:26px;margin-top:18px;align-items:center;justify-items:center}
+.cg-hide{background:none!important;border:0;color:#fff;font-size:16px}
+/* the in-call icons draw with currentColor (white normally, dark on a lit toggle) */
+#st-call .cg-btn svg{fill:currentColor;stroke:none}
+#st-call .cg-btn svg [fill="none"]{fill:none}
+#st-call .cg-btn svg [stroke="currentColor"]{stroke:currentColor}
+#st-call .cg-btn svg[fill="none"]{fill:none;stroke:currentColor}
+#st-call .cg-btn svg[fill="none"] [fill="currentColor"]{fill:currentColor}
+/* the Screenshot control takes the empty 4th slot of the last Control Center row */
+.control-last-row>button[data-a="control-screenshot"]{grid-column:4}
+.control-last-row>button:nth-last-child(2){grid-column:3}
+/* photo viewer: the photo fills the stage instead of leaving pale bands (the img background showed in the letterbox) */
+.photo-view .photo-stage .photo-fill img{object-fit:cover;background:none}
+/* calls with captions and reply choices: the captions keep their room, the choices scroll, the buttons get smaller */
+#st-call.in-call .st-captions{flex:1 1 auto;min-height:120px}
+#st-call.in-call:has(.st-call-choices) .st-call-choices{max-height:30%;overflow-y:auto;flex:none}
+#st-call.in-call:has(.st-call-choices) .cg-grid{margin-bottom:30px;row-gap:10px}
+#st-call.in-call:has(.st-call-choices) .cg-btn,#st-call.in-call:has(.st-call-choices) .cg-grid .st-red{width:60px;height:60px}
+#st-call.in-call:has(.st-call-choices) .cg-btn svg{width:26px;height:26px}
+#st-call.in-call:has(.st-call-choices) .st-call-top{margin-top:56px}
+/* home footer: page dots and the 검색 pill share one spot; the dots show only while swiping pages */
+.launcher-footer{display:grid!important;justify-items:center}
+.launcher-footer>.page-dots,.launcher-footer>.home-search{grid-area:1/1;transition:opacity .22s ease,transform .28s cubic-bezier(.3,1.3,.5,1)}
+.launcher-footer>.dock{grid-area:2/1;justify-self:stretch}
+.launcher-footer>.page-dots{margin:0 auto 18px!important;padding:9px 14px!important;border-radius:20px;background:linear-gradient(130deg,#ffffff48,#ffffff20);-webkit-backdrop-filter:blur(20px) saturate(1.7);backdrop-filter:blur(20px) saturate(1.7);border:1px solid #ffffff55;opacity:0;transform:scale(.7);pointer-events:none;align-self:center}
+.launcher-footer.paging>.page-dots{opacity:1;transform:none;pointer-events:auto}
+.launcher-footer.paging>.home-search{opacity:0;transform:scale(.7);pointer-events:none}
+.shot-thumb{width:92px}
+/* the home page's own dots are drawn by the footer pill now */
+.home-pill{display:grid;justify-items:center;align-items:center}
+.home-pill>.page-dots,.home-pill>.home-search{grid-area:1/1;transition:opacity .22s ease,transform .22s ease}
+.home-pill>.page-dots{margin:0!important;padding:9px 14px!important;border-radius:20px;background:linear-gradient(130deg,#ffffff48,#ffffff20);backdrop-filter:blur(20px) saturate(1.7);-webkit-backdrop-filter:blur(20px) saturate(1.7);border:1px solid #ffffff55;opacity:0;transform:scale(.7);pointer-events:none}
+.home-pill.paging>.page-dots{opacity:1;transform:none;pointer-events:auto}
+.home-pill.paging>.home-search{opacity:0;transform:scale(.7);pointer-events:none}
+/* Do Not Disturb */
+.dnd-moon{width:15px;height:15px;display:inline-block;vertical-align:middle}
+#status .signal .dnd-moon{width:14px;height:14px;margin-right:4px;color:currentColor}
+.control-carrier .dnd-moon{width:15px;height:15px;margin-right:6px}
+.control-focus.dnd-on{background:linear-gradient(130deg,#ffffff70,#ffffff38)!important}
+.control-focus.dnd-on>span{background:#fff!important;color:#5e5ce6!important;border-radius:50%;display:grid!important;place-items:center}
+.control-focus.dnd-on>span .dnd-moon{width:60%;height:60%}
+/* ChatGPT history groups */
+.gpt-history-group{display:block;padding:14px 4px 4px;font-size:12px;font-weight:600;color:#8e8e93}
+/* Instagram DM composer with suggested replies */
+.ig-dm-compose{padding:6px 12px calc(10px + env(safe-area-inset-bottom));background:#fff}
+.ig-dm-suggest{display:flex;flex-direction:column;align-items:flex-end;gap:6px;margin-bottom:8px}
+.ig-dm-suggest>button{max-width:85%;padding:8px 13px!important;border-radius:18px!important;border:1px solid #dbdbdb!important;background:#fff!important;color:#000!important;font-size:14px;text-align:left}
+.ig-dm-input{display:flex;align-items:center;height:42px;padding:0 16px;border-radius:21px;background:#efefef;color:#8e8e93;font-size:15px}
+.ig-app .ig-dm-row{background:transparent!important}
+/* focus list */
+.focus-panel{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;padding:110px 22px 60px;background:#0b1018d9;backdrop-filter:blur(40px) saturate(1.4);-webkit-backdrop-filter:blur(40px) saturate(1.4);animation:focusIn .22s ease}
+@keyframes focusIn{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+.focus-pill{position:relative;display:flex!important;align-items:center;width:100%;height:74px;padding:0 22px!important;border-radius:37px!important;background:linear-gradient(135deg,#ffffff38,#ffffff1a)!important;border:1px solid #ffffff40!important;color:#fff!important}
+.focus-pill .focus-ico{width:30px;height:30px;color:#fff;display:grid;place-items:center}.focus-pill .focus-ico .dnd-moon{width:26px;height:26px}
+.focus-pill .focus-txt{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.focus-pill b{font-size:16px;font-weight:600}.focus-pill small{font-size:12px;color:#ffffffa8;margin-top:2px}
+.focus-pill .focus-more{margin-left:auto;font-style:normal;letter-spacing:1px;font-size:13px}
+.focus-pill.on{background:#fff!important;color:#000!important}.focus-pill.on .focus-ico{color:#5e5ce6}.focus-pill.on small{color:#3c3c4399}
+.focus-new{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff;font-size:13px}
+.focus-add{width:52px;height:52px;border-radius:50%!important;background:#ffffff2e!important;border:1px solid #ffffff40!important;color:#fff!important;font-size:28px;font-weight:300;line-height:1}
+/* follower / following list */
+.ig-follow-head{display:grid!important;grid-template-columns:44px 1fr 44px;align-items:center;padding:6px 14px!important}
+.ig-follow-head h1{text-align:center;font-size:17px;font-weight:700}
+.ig-round{width:42px;height:42px;border-radius:50%!important;background:var(--ig-chip,#26292e)!important;display:grid!important;place-items:center}
+.ig-addp svg{width:22px;height:22px}
+.ig-follow-tabs2{display:flex;border-bottom:1px solid #ffffff1c}
+.ig-follow-tabs2>button{flex:1;padding:13px 0 12px!important;font-size:15px;font-weight:600;color:#8e9196!important;border-bottom:2px solid transparent!important;white-space:nowrap}
+.ig-follow-tabs2>button.on{color:inherit!important;border-bottom-color:currentColor!important}
+.ig-follow-row{display:flex;align-items:center;gap:12px;padding:8px 16px}
+.ig-follow-row .ig-avatar{width:56px!important;height:56px!important;flex:none}
+.ig-follow-row>span{flex:1;min-width:0;display:flex;flex-direction:column}
+.ig-follow-row strong{font-size:14.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ig-follow-row small{font-size:14px;color:#8e9196;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ig-fbtn{flex:none;min-width:96px;height:34px;padding:0 14px!important;border-radius:9px!important;font-size:14px;font-weight:600}
+.ig-fbtn.blue{background:#4a5df9!important;color:#fff!important}
+.ig-fbtn.gray{background:#ffffff1f!important;color:inherit!important}
+.ig-fx{flex:none;width:26px;height:26px;display:grid!important;place-items:center;color:inherit}
+.ig-fx .ig-glyph{width:16px;height:16px}
+.ig-app .ig-dm-compose{background:transparent}
+.ig-app .ig-dm-suggest>button{background:#1f2227!important;color:#f2f3f5!important;border-color:#3a3e45!important}
+.ig-app .ig-dm-input{background:#1f2227;color:#8e9196}
+.focus-panel{justify-content:center;padding:0 22px}
+.focus-new{position:absolute;left:0;right:0;bottom:64px;margin:0}
+/* double-tap heart fades out and is gone */
+@keyframes ig-heart-pop2{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}22%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}38%{transform:translate(-50%,-50%) scale(.95)}70%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.05)}}
+.ig-post-media.heart-pop .ig-double-heart{animation:ig-heart-pop2 .9s ease both!important}
+/* repost: counts, checked icon, my face + note bubble on the media */
+.ig-post-actions [data-ig-repost-count],.ig-post-actions [data-ig-share-count]{font-size:14px;font-weight:600;margin-right:6px}
+.ig-post-actions [data-a="ig-repost"] .ig-repost-on{display:none;width:24px;height:24px}
+.ig-post-actions [data-a="ig-repost"].reposted .ig-glyph{display:none}
+.ig-post-actions [data-a="ig-repost"].reposted .ig-repost-on{display:block}
+.ig-post-media{position:relative}
+.ig-repost-me{position:absolute;left:12px;bottom:12px;z-index:3;display:flex;flex-direction:column;align-items:flex-start}
+.ig-repost-bubble{position:relative;max-width:150px;margin-bottom:12px;padding:8px 12px!important;border-radius:16px!important;background:#5a5a5ef0!important;color:#fff!important;font-size:12.5px;line-height:1.35;text-align:center;word-break:keep-all}
+.ig-repost-bubble.empty{color:#ffffffb0!important}
+.ig-repost-bubble::after{content:"";position:absolute;left:22px;bottom:-9px;width:8px;height:8px;border-radius:50%;background:#5a5a5ef0}
+.ig-repost-face{position:relative;margin-left:22px;display:block}
+.ig-repost-face .ig-avatar{width:56px!important;height:56px!important;border:2px solid #fff3}
+.ig-repost-face i{position:absolute;right:-8px;bottom:-4px;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#a259ff,#6f3cf5);display:grid;place-items:center}
+.ig-repost-face i svg{width:15px;height:15px}
+.ig-note-edit{padding:8px 16px}.ig-note-edit input{width:100%;height:44px;border-radius:12px;border:0;padding:0 14px;background:#ffffff14;color:inherit;font-size:15px}
+.ig-note-done{color:#4a8dff!important;font-weight:600}
+.ig-profile-empty p{margin:6px auto 0;max-width:240px;font-size:14px;color:#8e9196;line-height:1.4}
+/* feed actions: filled heart / bookmark when on, one count style, smaller repost face + bubble */
+.ig-post-actions .ig-fill{display:none;width:25px;height:25px}
+.ig-post-actions [data-a="ig-heart"].liked .ig-glyph,.ig-post-actions [data-a="ig-save-post"].saved .ig-glyph{display:none}
+.ig-post-actions [data-a="ig-heart"].liked .ig-fill,.ig-post-actions [data-a="ig-save-post"].saved .ig-fill{display:block}
+.ig-post-actions [data-a="ig-heart"].liked .ig-fill{animation:ig-like-bump .35s ease}
+@keyframes ig-like-bump{0%{transform:scale(.6)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+.ig-post-actions>span{font-size:13.5px!important;font-weight:600!important;margin-right:8px}
+.ig-repost-me{left:10px;bottom:10px}
+.ig-repost-bubble{max-width:96px;margin-bottom:9px;padding:6px 10px!important;border-radius:14px!important;font-size:11px;line-height:1.3;background:#4d4d52e6!important}
+.ig-repost-bubble::after{left:16px;bottom:-7px;width:6px;height:6px}
+.ig-repost-face{margin-left:14px}
+.ig-repost-face .ig-avatar{width:42px!important;height:42px!important;border:0}
+.ig-repost-face i{right:-6px;bottom:-3px;width:20px;height:20px}
+.ig-repost-face i svg{width:12px;height:12px}
+/* softer feed interactions */
+.ig-post-actions>button{transition:transform .18s cubic-bezier(.3,.7,.4,1.4)}
+.ig-post-actions>button:active{transform:scale(.84);transition-duration:.08s}
+.ig-post-actions [data-a="ig-save-post"].saved .ig-fill,.ig-post-actions [data-a="ig-repost"].reposted .ig-repost-on{animation:ig-like-bump .35s ease}
+.ig-repost-me.enter .ig-repost-face{animation:rp-face .42s cubic-bezier(.2,.9,.3,1.25) both}
+.ig-repost-me.enter .ig-repost-face i{animation:rp-face .42s .12s cubic-bezier(.2,.9,.3,1.4) both}
+.ig-repost-me.enter .ig-repost-bubble{animation:rp-bubble .36s .2s cubic-bezier(.2,.9,.3,1.2) both}
+.ig-repost-me.out{animation:rp-out .22s ease forwards}
+@keyframes rp-face{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+@keyframes rp-bubble{from{opacity:0;transform:translateY(6px) scale(.7);transform-origin:20% 100%}to{opacity:1;transform:none}}
+@keyframes rp-out{to{opacity:0;transform:scale(.7)}}
+.ig-repost-bubble{transform-origin:20% 100%;transition:transform .2s ease,background .2s ease}
+.ig-repost-bubble:active{transform:scale(.94)}
+.ig-repost-bubble.editing{min-width:70px;max-width:150px;outline:none;color:#fff!important;caret-color:#fff;cursor:text;background:#4d4d52f5!important;transform:scale(1.04);user-select:text;-webkit-user-select:text}
+.ig-repost-bubble.editing:empty::before{content:attr(data-ph);color:#ffffff90}
+.ig-repost-bubble.settle{animation:rp-settle .3s ease}
+@keyframes rp-settle{0%{transform:scale(1.06)}100%{transform:none}}
+/* filled icons drawn at the same size as the outline glyphs */
+.ig-post-actions [data-a="ig-heart"] .ig-fill{width:21px;height:21px;margin:5.5px}
+.ig-post-actions [data-a="ig-save-post"] .ig-fill{width:21px;height:21px;margin:5.5px}
+.ig-post-actions [data-a="ig-repost"] .ig-repost-on{width:22px!important;height:22px!important;margin:5px}
+/* ChatGPT (dark) */
+.gpt-page.gpt-dark{position:relative;background:#000!important;color:#fff;overflow:hidden}
+.gpt-dark .gpt-main{position:absolute;inset:0;display:flex;flex-direction:column;padding-top:46px;background:#000;transition:transform .32s cubic-bezier(.2,.8,.2,1),border-radius .32s;z-index:2}
+.gpt-dark.drawer .gpt-main{transform:translateX(78%);border-radius:34px;box-shadow:-1px 0 0 #ffffff14;overflow:hidden}
+.gpt-dark.drawer .gpt-main>*{pointer-events:none}.gpt-dark.drawer .gpt-main .gpt-menu{pointer-events:auto}
+.gpt-round{width:46px;height:46px;border-radius:50%!important;background:#232323!important;color:#fff!important;display:grid!important;place-items:center;flex:none}
+.gpt-round svg{width:24px;height:24px}.gpt-round:active{transform:scale(.92)}
+.gpt-menu{margin:6px 0 0 14px}
+.gpt-dark .gpt-conversation{flex:1;min-height:0;overflow:auto;padding:14px 18px}
+.gpt-dark .gpt-message{color:#ececec;font-size:15px;line-height:1.75}
+.gpt-dark .gpt-message.user{background:#2f2f2f!important;color:#fff;border-radius:22px}
+.gpt-typing i{display:inline-block;width:12px;height:12px;border-radius:50%;background:#fff;animation:gpt-dot 1s ease-in-out infinite}
+@keyframes gpt-dot{0%,100%{transform:scale(.6);opacity:.6}50%{transform:scale(1);opacity:1}}
+.gpt-box{margin:8px 10px calc(12px + env(safe-area-inset-bottom));padding:14px 12px 10px;border-radius:28px;background:#1d1d1d;border:1px solid #ffffff12}
+.gpt-box textarea{width:100%;border:0;outline:0;resize:none;background:none;color:#fff;font-size:16px;padding:2px 6px 10px;max-height:120px;caret-color:#4d6bff}
+.gpt-box textarea::placeholder{color:#8a8a8a}
+.gpt-row{display:flex;align-items:center;gap:6px}.gpt-row>span{flex:1}
+.gpt-ic{width:38px;height:38px;display:grid!important;place-items:center;color:#fff!important}.gpt-ic svg{width:25px;height:25px}
+.gpt-go{width:40px;height:40px;border-radius:50%;background:#3d63f0;display:grid;place-items:center;transition:background .2s,transform .15s}
+.gpt-go svg{width:22px;height:22px}.gpt-go.send{background:#fff}.gpt-go:active{transform:scale(.9)}
+.gpt-drawer{position:absolute;inset:0;padding:52px 0 0;background:#000;display:flex;flex-direction:column;z-index:1;width:78%}
+.gpt-dtop{display:flex;align-items:center;justify-content:space-between;padding:0 14px 8px 22px}
+.gpt-dtop h2{font-size:24px;font-weight:700;margin:0}
+.gpt-dnav{display:flex!important;align-items:center;gap:16px;padding:11px 22px!important;color:#fff!important;font-size:16px}
+.gpt-dnav svg{width:24px;height:24px}
+.gpt-drawer h3{font-size:16px;font-weight:700;margin:18px 22px 4px}
+.gpt-recent{flex:1;overflow:auto;padding-bottom:90px;scrollbar-width:none}.gpt-recent::-webkit-scrollbar{display:none}
+.gpt-recent button{display:block;width:100%;text-align:left;padding:11px 22px!important;color:#fff!important;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gpt-recent button.on{background:#ffffff14!important;border-radius:12px}
+.gpt-dfoot{position:absolute;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;padding:0 14px 0 18px}
+.gpt-chatbtn{display:flex!important;align-items:center;gap:10px;height:50px;padding:0 24px!important;border-radius:25px!important;background:#3d63f0!important;color:#fff!important;font-size:17px;font-weight:600;box-shadow:0 6px 20px #3d63f055}
+.gpt-chatbtn svg{width:22px;height:22px}
+.findmy-map.findmy-live>img{filter:none!important}
+.findmy-map.findmy-map-muted.findmy-live>img{filter:brightness(.72)!important}
+.library-tile.library-four{grid-template-columns:1fr 1fr!important;grid-template-rows:1fr 1fr!important}
+/* Instagram message requests */
+.ig-req-head{display:grid!important;grid-template-columns:44px 1fr 44px;align-items:center;padding:6px 14px!important}
+.ig-req-head h1{text-align:center;font-size:17px;font-weight:700}
+.ig-req-pen svg{width:22px;height:22px}
+.ig-req-tabs{display:flex;gap:10px;padding:8px 16px 14px}
+.ig-req-tabs button{flex:1;height:36px;border-radius:10px!important;background:#25292e!important;color:#f5f5f5!important;font-size:14.5px;font-weight:600}
+.ig-req-tabs button:first-child{flex:1.5}
+.ig-req-tabs button.on{background:#fff!important;color:#000!important}
+.ig-req-row{padding:8px 16px!important}
+.ig-req-empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:90px 24px 0}
+.ig-req-empty i{width:96px;height:96px;border-radius:50%;border:2px solid #f5f5f5;display:grid;place-items:center}
+.ig-req-empty i svg{width:48px;height:48px}
+.ig-req-empty h2{margin:20px 0 8px;font-size:22px;font-weight:700}
+.ig-req-empty p{margin:0;color:#a0a4aa;font-size:14.5px}
+.ig-req-all{margin-top:22px;color:#7c8cff!important;font-size:15px;font-weight:600}
+.ig-req-accept{padding:10px 14px calc(14px + env(safe-area-inset-bottom));border-top:1px solid #ffffff14}
+.ig-req-accept b{display:block;text-align:center;font-size:15px;font-weight:700;line-height:1.35}
+.ig-req-accept p{margin:6px 0 12px;text-align:center;font-size:12.5px;color:#9ba0a6;line-height:1.4}
+.ig-req-accept>div{display:flex;gap:8px}
+.ig-req-accept>div button{flex:1;height:42px;border-radius:12px!important;background:#25292e!important;color:#fff!important;font-size:15px;font-weight:600}
+.ig-req-accept>div button.danger{color:#ff3b5c!important}
+.ig-req-accept>div button:active{transform:scale(.97)}
+
+/* profile repost tab: the note on a reposted tile, white bubble with a small dot tail */
+.ig-profile-grid>button>.ig-rp-note{position:absolute;left:6px;bottom:14px;max-width:calc(100% - 12px);padding:5px 9px;border-radius:13px;background:#fff;color:#111;font-size:11px;line-height:1.3;text-align:left;word-break:keep-all;box-shadow:0 1px 4px #0004;pointer-events:none}
+.ig-profile-grid>button>.ig-rp-note::after{content:"";position:absolute;left:9px;bottom:-9px;width:6px;height:6px;border-radius:50%;background:#fff}
+
+/* someone else's profile: two equal buttons, 팔로잉 ⌄ / 메시지 */
+.ig-profile-buttons.ig-two{gap:7px}
+.ig-profile-buttons.ig-two>button{height:34px;border-radius:9px;font-size:13.5px}
+
+/* pull-down lock screen over an unlocked phone */
+.overlay.nc-overlay{background:transparent;backdrop-filter:none;justify-content:flex-start;padding:0;z-index:60}
+.nc-sheet{position:absolute;inset:0;padding-top:57px!important;background-size:cover!important;background-position:center!important;animation:nc-in .32s cubic-bezier(.2,.8,.3,1);touch-action:none;will-change:transform}
+.nc-sheet::before{content:"";position:absolute;inset:0;background:#0003;pointer-events:none}
+.nc-sheet>*{position:relative}
+.nc-sheet .notifications{flex:1;min-height:0;overflow-y:auto;margin-top:auto;padding-top:20px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;scrollbar-width:none}
+.nc-sheet .nc-grab{align-self:center;width:140px;height:24px;margin-top:10px;background:none!important;display:grid;place-items:center}
+.nc-sheet .nc-grab i{width:134px;height:5px;border-radius:3px;background:#fff}
+@keyframes nc-in{from{transform:translateY(-100%)}to{transform:none}}
+/* answers as a QuickType bar (off for now: answers are listed above the message box) */
+.chat-page.qt-on .st-choices:not(:empty){display:flex!important;flex-direction:row;gap:0;padding:5px 4px!important;max-height:none;overflow-x:auto;overflow-y:hidden;background:rgba(120,120,128,.16);scrollbar-width:none}
+.chat-page.qt-on .st-choices::-webkit-scrollbar{display:none}
+.chat-page.qt-on .st-choices button{flex:0 0 auto;min-width:32%;max-width:48%;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;text-align:center;background:none!important;border:0!important;box-shadow:none!important;border-radius:6px!important;padding:9px 10px!important;font-size:15px;line-height:1.2;color:inherit;position:relative}
+.chat-page.qt-on .st-choices button+button::before{content:'';position:absolute;left:0;top:25%;bottom:25%;width:1px;background:rgba(128,128,128,.45)}
+.chat-page.qt-on .st-choices button.picked{background:rgba(128,128,128,.28)!important}
+/* their reaction on my message, and post captures sent as a photo bundle */
+.kk-reacts-theirs{display:flex;gap:6px;margin-top:5px;justify-content:flex-end}
+.st-caps-balloon{padding:0!important;background:none!important;display:grid;gap:3px;width:236px;max-width:100%;border-radius:14px;overflow:hidden}
+.st-caps-balloon.n2,.st-caps-balloon.n3{grid-template-columns:1fr 1fr}
+.st-caps-balloon.n3 .cap-card:first-child{grid-row:span 2}
+.cap-card{all:unset;display:block;cursor:pointer;background:#000;min-height:104px;overflow:hidden}
+.cap-x{display:flex;flex-direction:column;gap:5px;height:100%;box-sizing:border-box;padding:9px 9px 8px;color:#e7e9ea;font-size:10.5px;line-height:1.35;text-align:left}
+.cap-hd{display:flex;align-items:center;gap:5px;min-width:0}
+.cap-hd i{width:16px;height:16px;border-radius:50%;flex:none}
+.cap-hd b{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cap-hd small{color:#71767b;font-size:9.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cap-tx{white-space:pre-line;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.cap-ft{margin-top:auto;color:#71767b;font-size:9px}
+/* ending card: stays until closed */
+.st-end-card{position:absolute;inset:0;z-index:96;display:grid;place-items:center;padding:24px 22px;background:radial-gradient(120% 70% at 50% 35%,color-mix(in srgb,var(--end) 28%,transparent),transparent 70%),rgba(6,6,8,.94);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);opacity:0;transition:opacity 1.2s}
+.st-end-card.on{opacity:1}
+.st-end-inner{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;color:#fff;max-width:300px;transform:translateY(10px);transition:transform 1.2s}
+.st-end-card.on .st-end-inner{transform:none}
+.st-end-game{margin:0;font-size:12px;color:#9a9aa0;letter-spacing:.02em}
+.st-end-kind{margin:0;display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:color-mix(in srgb,var(--end) 20%,transparent);color:var(--end);font-size:13px;font-weight:600}
+.st-end-kind b{font-weight:800}
+.st-end-kind b::after{content:'·';margin-left:8px;opacity:.6}
+.st-end-inner h2{margin:6px 0 0;font-size:24px;line-height:1.35;font-weight:700;word-break:keep-all;text-wrap:balance}
+.st-end-line{margin:0;font-size:14px;line-height:1.6;color:#d4d4d8;word-break:keep-all}
+.st-end-count{margin:2px 0 8px;font-size:12px;color:#8e8e93;font-variant-numeric:tabular-nums}
+.st-end-actions{display:flex;flex-direction:column;gap:8px;width:100%}
+.st-end-actions button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;border:0;border-radius:14px;background:rgba(255,255,255,.12);color:#fff;font-size:15px;font-weight:600;cursor:pointer}
+.st-end-actions button svg{width:17px;height:17px}
+.st-end-actions .st-end-primary{background:#fff;color:#000}
+.st-end-close{margin-top:4px;border:0;background:none;color:#9a9aa0;font-size:14px;padding:8px 16px;cursor:pointer}
+.cap-kk{display:flex;flex-direction:column;gap:4px;padding:8px 7px 9px;background:#9bbbd4;cursor:default}
+.cap-kk-hd{font-size:10.5px;font-weight:700;color:#1d1d1f;text-align:center;margin-bottom:2px}
+.cap-kk-time{align-self:center;font-size:8.5px;color:#4b5a66;background:rgba(0,0,0,.08);border-radius:8px;padding:1px 6px;margin-bottom:2px}
+.cap-kk-msg{align-self:flex-start;max-width:88%;background:#fff;color:#111;font-size:9.5px;line-height:1.35;padding:4px 7px;border-radius:9px;text-align:left}
+.cap-kk-msg.me{align-self:flex-end;background:#fee500}
+/* Control Center focus tile: the name wraps to two lines inside the tile instead of running past it */
+.control-focus{padding:0 9px!important;gap:7px!important}
+.control-focus strong{flex:1;min-width:0;white-space:normal!important;word-break:keep-all;line-height:1.15;text-align:left}
+.control-focus small{flex-shrink:0}
+/* lock screen: holding the flashlight / camera never selects text or opens the copy menu */
+.lockscreen,.lockscreen *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* notifications show over the call screen too, as on iPhone (below the night fade and ending card) */
+#flood-banner{z-index:90!important}
+/* Files: photo tiles in 나의 iPhone / iCloud Drive */
+.files-photo{display:block;width:100%;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#e5e5ea}.files-photo>*{width:100%!important;height:100%!important;object-fit:cover;display:block}
+.files-photo-tile b{display:block;font-size:12px;font-weight:500;margin-top:5px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Instagram: other people's profiles */
+.ig-other-profile .ig-profile-header h1{flex:1;justify-content:flex-start!important;text-align:left!important;margin:0 0 0 14px!important;font-size:21px!important;font-weight:700}
+.ig-other-profile .ig-profile-header .ig-bell{display:grid;place-items:center;width:34px;height:34px;margin-right:6px;background:none;border:0;color:inherit}
+.ig-other-profile .ig-profile-header .ig-bell svg{width:25px;height:25px}
+.ig-other-profile .ig-profile-summary{display:flex!important;align-items:center!important;gap:24px!important;padding:14px 16px 6px!important}
+.ig-other-profile .ig-profile-summary>button:first-child .ig-avatar,.ig-other-profile .ig-profile-summary>button:first-child>*{width:88px!important;height:88px!important}
+.ig-other-profile .ig-profile-summary>div{flex:1;min-width:0}
+.ig-other-profile .ig-profile-summary h2{font-size:15px!important;font-weight:600!important;margin:0 0 8px!important;text-align:left}
+.ig-other-profile .ig-profile-counts{display:flex!important;justify-content:space-between!important;gap:8px}
+.ig-other-profile .ig-profile-counts button{display:flex!important;flex-direction:column!important;align-items:flex-start!important;text-align:left!important;flex:0 0 auto}
+.ig-other-profile .ig-profile-counts b{font-size:17px!important;font-weight:700}
+.ig-other-profile .ig-profile-counts span{font-size:14px!important}
+.ig-other-profile .ig-profile-bio{padding:4px 16px 0!important}
+.ig-other-profile .ig-profile-buttons{display:grid!important;grid-template-columns:1fr 1fr!important;gap:7px!important;padding:12px 16px!important}
+.ig-other-profile .ig-profile-buttons button{width:100%!important;height:36px!important;border-radius:9px!important;font-size:15px!important;font-weight:600!important;white-space:nowrap!important;display:flex!important;align-items:center;justify-content:center}
+/* member profiles: closer to the app's spacing */
+.ig-other-profile .ig-profile-summary{padding:8px 16px 4px!important}
+.ig-other-profile .ig-profile-summary>button:first-child{border-radius:50%;box-shadow:0 0 0 1px #8e8e9340;flex-shrink:0}
+.ig-other-profile .ig-profile-buttons{padding:14px 16px 12px!important}
+.ig-other-profile .ig-chev{width:16px;height:16px;margin-left:3px}
+.ig-other-profile .ig-profile-tabs{display:flex!important}.ig-other-profile .ig-profile-tabs>button{flex:1}
+.ig-other-profile .ig-dots{width:24px;height:24px}
+/* Instagram: own profile */
+.ig-me-profile .ig-profile-header h1{display:flex!important;align-items:center;gap:5px;font-size:21px!important;font-weight:700}
+.ig-me-profile .ig-profile-header h1 i{display:grid}.ig-me-profile .ig-lock svg{width:19px;height:19px}.ig-me-profile .ig-hchev svg{width:17px;height:17px}
+.ig-me-profile .ig-profile-header [data-a="ig-settings"] svg{width:26px;height:26px}
+.ig-me-profile .ig-profile-summary{display:flex!important;align-items:center!important;gap:24px!important;padding:26px 16px 6px!important}
+.ig-me-profile .ig-profile-summary>div{flex:1;min-width:0}
+.ig-me-profile .ig-profile-counts{display:flex!important;justify-content:space-between!important;gap:8px}
+.ig-me-profile .ig-profile-counts button{display:flex!important;flex-direction:column!important;align-items:flex-start!important;text-align:left!important;flex:0 0 auto}
+.ig-me-profile .ig-profile-counts b{font-size:17px!important;font-weight:700}.ig-me-profile .ig-profile-counts span{font-size:14px!important}
+.ig-me-pic{position:relative;flex-shrink:0;border-radius:50%;box-shadow:0 0 0 2px #8e8e9355,0 0 0 4px transparent}
+.ig-me-pic .ig-avatar,.ig-me-pic>*:first-child{width:88px!important;height:88px!important}
+.ig-note{position:absolute;left:-6px;top:-24px;background:#2c2c2e;color:#ffffffa6;font-size:12px;border-radius:14px;padding:6px 10px;white-space:nowrap;box-shadow:0 2px 6px #0004}
+.ig-note::after{content:'';position:absolute;left:30px;bottom:-5px;width:7px;height:7px;border-radius:50%;background:#2c2c2e}
+.ig-me-pic .ig-pic-plus{position:absolute!important;right:-3px!important;bottom:-3px!important;width:28px!important;height:28px!important;border-radius:50%!important;background:#1c1c1e!important;color:#fff;display:grid!important;place-items:center;border:3px solid #0b0f14!important}.ig-me-pic .ig-pic-plus svg{width:16px!important;height:16px!important}
+.ig-me-profile .ig-profile-buttons{display:flex!important;gap:7px!important;padding:12px 16px 4px!important}
+.ig-me-profile .ig-profile-buttons button{height:36px!important;border-radius:9px!important;font-size:15px!important;font-weight:600!important;display:flex!important;align-items:center;justify-content:center}
+.ig-me-profile .ig-profile-buttons button:not([data-a="ig-suggest"]){flex:1}.ig-me-profile .ig-profile-buttons [data-a="ig-suggest"]{width:40px!important;flex:0 0 40px}.ig-me-profile .ig-profile-buttons [data-a="ig-suggest"] svg{width:20px;height:20px}
+.ig-me-hl{display:flex;gap:18px;padding:12px 16px 6px}.ig-me-hl button{display:flex!important;flex-direction:column;align-items:center;gap:6px;background:none!important;border:0;color:inherit}
+.ig-me-hl span{width:64px;height:64px;border-radius:50%;border:1px solid #8e8e9366;display:grid;place-items:center}.ig-me-hl span svg{width:30px;height:30px}.ig-me-hl small{font-size:12px}
+.ig-me-profile .ig-profile-tabs{display:flex!important}.ig-me-profile .ig-profile-tabs>button{flex:1}.ig-me-profile .ig-dots{width:24px;height:24px}
+.igs-pbtn{background:none!important;border:0;padding:0;color:inherit;display:inline-flex;align-items:center}
+/* own profile picture: no ring (it read like an already-seen story) */
+.ig-me-pic{box-shadow:none!important}
+/* Instagram account switcher (like the app) */
+.ig-switch-sheet{padding:8px 14px 18px!important;gap:0!important}
+.ig-sw-grab{display:block;width:38px;height:5px;border-radius:3px;background:#8e8e93;margin:2px auto 12px}
+.ig-sw-card{border:1px solid #ffffff1f;border-radius:16px;overflow:hidden}
+.ig-sw-card .ig-switch-row{padding:12px 16px!important;gap:14px!important;font-size:16px!important}
+.ig-sw-card .ig-switch-row+.ig-switch-row{border-top:1px solid #ffffff1a}
+.ig-sw-card .ig-switch-row .ig-avatar{width:48px!important;height:48px!important;flex-shrink:0}
+.ig-sw-card .ig-switch-row>span:not(.ig-avatar):not(.ig-plus){flex:1;font-weight:500}
+.ig-sw-check{width:24px;height:24px;flex-shrink:0}
+.ig-sw-card .ig-plus{width:48px;height:48px;border-radius:50%;background:#ffffff14;display:grid;place-items:center;flex-shrink:0}.ig-sw-card .ig-plus svg{width:24px;height:24px}
+/* own profile handle: heavy like the app */
+.ig-me-profile .ig-profile-header h1{font-size:22px!important;font-weight:800!important;letter-spacing:-.2px}
+.ig-me-profile .ig-profile-header h1 .ig-h{font-weight:800}
+.ig-sw-card .ig-switch-row>.ig-plus{flex:0 0 48px!important;width:48px!important;height:48px!important;border:0!important}
+.ig-sw-grab{display:none!important}/* the sheet already has its own handle */
+/* account switcher measured against the reference (368px screen): card 15px from the edges, rows 58px, picture 36px at 14px, text 12px after it */
+.ig-switch-sheet{padding:4px 0 10px!important;margin:0 -1px!important}
+.ig-sw-card .ig-switch-row{padding:11px 13px!important;gap:12px!important;font-size:14px!important;min-height:58px}
+.ig-sw-card .ig-switch-row .ig-avatar,.ig-sw-card .ig-switch-row>.ig-plus{width:36px!important;height:36px!important;flex:0 0 36px!important}
+.ig-sw-card .ig-plus svg{width:20px!important;height:20px!important}
+.ig-sw-check{width:22px!important;height:22px!important}
+.ig-note{cursor:pointer;max-width:120px;overflow:hidden;text-overflow:ellipsis}.ig-note.set{color:#fff}
+.ig-note-in{width:100%;height:44px;border-radius:12px;border:0;background:#ffffff14;color:inherit;padding:0 14px;font-size:16px;margin:4px 0 10px;outline:none}
+/* Instagram note page, measured against the reference (dark version) */
+.ig-note-page{position:absolute;inset:-11px 0 0;background:#000;color:#fff}
+.ig-note-page button{background:none;border:0;color:inherit;padding:0}
+.ig-np-x{position:absolute;left:15px;top:2px;width:40px;height:40px;border-radius:50%!important;background:#1c1c1e!important;display:grid!important;place-items:center}.ig-np-x svg{width:20px;height:20px}
+.ig-np-bubble{position:absolute;left:50%;transform:translateX(-50%);top:159px;height:38px;min-width:106px;border-radius:19px;background:#2c2c2e;display:flex;align-items:center;justify-content:center;padding:0 14px;box-shadow:0 2px 10px #0006}
+.ig-np-bubble input{border:0;background:none;color:#fff;font-size:16px;outline:none;text-align:center;caret-color:#3b82f6;padding:0}
+.ig-np-bubble input::placeholder{color:#8e8e93}
+.ig-np-bubble i{position:absolute;border-radius:50%;background:#2c2c2e}.ig-np-bubble i:nth-of-type(1){width:9px;height:9px;left:20px;bottom:-6px}.ig-np-bubble i:nth-of-type(2){width:4px;height:4px;left:16px;bottom:-12px}
+.ig-np-pic{position:absolute;left:50%;transform:translateX(-50%);top:197px;width:88px;height:88px}
+.ig-np-pic .ig-avatar{width:88px!important;height:88px!important}
+.ig-np-pal{position:absolute;left:63px;top:63px;width:23px;height:23px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 1px 3px #0005}.ig-np-pal svg{width:15px;height:15px}
+.ig-np-chips{position:absolute;left:0;right:0;top:298px;display:flex;justify-content:center;gap:16px}
+.ig-np-chips button{width:32px;height:25px;border-radius:12px!important;border:1.5px solid #3a3a3c!important;display:grid!important;place-items:center}.ig-np-chips svg{width:15px;height:15px}
+.ig-np-foot{position:absolute;left:15px;right:15px;top:421px;height:36px;display:flex;align-items:center;justify-content:space-between}
+.ig-np-foot b{display:flex;align-items:center;gap:5px;font-size:13.5px;font-weight:700}.ig-np-foot b svg{width:16px;height:16px}
+.ig-np-share{width:51px;height:36px;border-radius:18px!important;background:#2f5fb3!important;color:#ffffff80!important;font-size:13.5px;font-weight:600}.ig-np-share.on{background:#3b82f6!important;color:#fff!important}
+.ig-np-del{position:absolute;left:50%;transform:translateX(-50%);top:480px;font-size:13px;color:#ff453a!important}
+.ig-np-pal svg{width:17px!important;height:17px!important;stroke-width:2.2}
+/* credits: ending roll and the settings page */
+.cr-roll{position:absolute;inset:0;z-index:97;background:#000;color:#fff;opacity:0;transition:opacity .4s;overflow:hidden;text-align:center}
+.cr-roll.on{opacity:1}
+.cr-track{position:absolute;left:0;right:0;top:100%;padding:0 24px;animation:cr-up 22s linear .6s forwards}
+.cr-roll.done .cr-track{animation:none;top:50%;transform:translateY(-50%)}
+@keyframes cr-up{to{top:50%;transform:translateY(-50%)}}
+.cr-track h2{font-size:20px;font-weight:700;margin:0 0 34px;letter-spacing:.5px}
+.cr-sec{margin:0 0 34px}.cr-sec h3{font-size:12px;font-weight:600;color:#ffffff80;letter-spacing:2px;margin:0 0 12px}
+.cr-name{font-size:18px;font-weight:700;margin:0 0 8px}.cr-name.sm{font-size:15px;font-weight:500;margin:0 0 6px}
+.cr-sec p{margin:0 0 8px}
+.cr-link{color:#7db3ff;text-decoration:none;font-size:14px;font-weight:600}
+.cr-link.cr-spin{display:inline-block;margin-top:2px;padding:7px 14px;border-radius:16px;background:#ffffff1a;color:#fff}
+.cr-thanks{margin-top:40px!important;color:#ffffff99;font-size:13px}
+.cr-close{position:absolute;right:16px;top:58px;background:#ffffff1f!important;color:#fff!important;border-radius:16px!important;padding:6px 14px!important;font-size:13px}
+.cr-page{padding:24px 16px;text-align:center}
+.cr-page .cr-sec h3{color:#8e8e93}
+/* 설정 및 활동: 보관 (no image file) and 프로필 편집 (the bitmap was cut off) drawn as line icons */
+.ig-glyph.ig-glyph-clock{--ig-glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-5 -5 34 34' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.6 12A8.4 8.4 0 1 0 6 6.1'/%3E%3Cpath d='M3.2 3.4v4.2h4.2'/%3E%3Cpath d='M12 7.6V12l3 1.9'/%3E%3C/svg%3E")!important}
+.ig-settings-list .ig-glyph.ig-glyph-compose{--ig-glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-5 -5 34 34' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9.5' cy='7.5' r='3.6'/%3E%3Cpath d='M3 20c.5-3.9 3.1-6 6.5-6 1.2 0 2.3.3 3.2.8'/%3E%3Cpath d='M14.5 20.5h2.2l5-5-2.2-2.2-5 5z'/%3E%3C/svg%3E")!important}
+/* SumOne: the empty answer line is a tap target for writing the answer */
+.sum-empty-btn{all:unset;cursor:pointer;color:#b5b5b8}
+/* Files: picture and text thumbnails */
+.detail-file-thumbnail.pic{padding:0!important;background:#ddd}
+.detail-file-thumbnail.pic .photo-fill{width:100%;height:100%}.detail-file-thumbnail.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.detail-file-thumbnail.txt>i{font-size:4px;line-height:1.55}
+/* notification centre: status bar above it, flashlight and camera at the bottom corners, no second bar */
+.glass:has(#overlay.nc-overlay:not([hidden])) #status{z-index:61!important;visibility:visible!important;background:transparent!important;color:#fff!important}
+.nc-sheet .nc-grab i{display:none!important}
+.nc-sheet .nc-grab{position:absolute;left:50%;bottom:0;transform:translateX(-50%);margin:0;height:34px}
+.nc-sheet .nc-controls{position:absolute;left:0;right:0;bottom:44px;display:flex;justify-content:space-between;padding:0 46px;pointer-events:none}
+.nc-sheet .nc-controls button{pointer-events:auto}
+.nc-sheet{padding-bottom:112px!important;box-sizing:border-box}
+.nc-sheet .notifications{max-height:calc(100% - 230px);overflow-y:auto;scrollbar-width:none}
+/* Files documents: printed-page look */
+.document-view.doc-view{background:transparent!important;box-shadow:none!important;padding:14px 14px 100px!important}
+.doc-paper{background:#fff;color:#1c1c1e;border-radius:4px;box-shadow:0 2px 12px #0002;padding:22px 20px;font:13px/1.55 -apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif}
+.doc-paper header{margin-bottom:14px}.doc-paper header small{font-size:11px;color:#8e8e93}
+.doc-paper h2{font-size:20px;font-weight:800;margin:2px 0 4px}.doc-paper header p{font-size:12px;color:#6e6e73;margin:0}
+.doc-paper h3{font-size:14px;font-weight:700;margin:14px 0 6px}
+.doc-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:13px}.doc-row span{color:#6e6e73}.doc-row b{font-weight:600;text-align:right}
+.doc-row.total b{font-size:16px;font-weight:800;color:#e5484d}
+.doc-ticket section{border-top:1px dashed #c7c7cc;padding:8px 0}
+.doc-ticket .doc-show{background:#1c1c1e;color:#fff;border:0;border-radius:10px;padding:14px;margin:4px 0 10px}
+.doc-ticket .doc-show h3{margin:0 0 4px;font-size:16px}.doc-ticket .doc-show p{margin:0;font-size:12px;color:#c7c7cc}
+.doc-qrbox{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 0 8px;border-top:1px dashed #c7c7cc}.doc-qr{width:120px;height:120px}
+.doc-qrbox small{font-size:11px;color:#6e6e73}
+.doc-paper footer{font-size:10.5px;color:#8e8e93;margin-top:10px;line-height:1.5}
+.doc-bill{position:relative}.doc-bill header{text-align:center;border-bottom:2px solid #1c1c1e;padding-bottom:10px}
+.doc-bill table{width:100%;border-collapse:collapse;margin:10px 0 12px;font-size:13px}
+.doc-bill th{text-align:left;font-weight:600;color:#6e6e73;border-bottom:1px solid #d1d1d6;padding:6px 0}.doc-bill th:last-child,.doc-bill td:last-child{text-align:right}
+.doc-bill td{padding:7px 0;border-bottom:1px solid #f0f0f2}.doc-bill tfoot td{font-weight:800;border-top:1.5px solid #1c1c1e;border-bottom:0;padding-top:9px}
+.doc-stamp{position:absolute;right:6px;bottom:-4px;transform:rotate(-12deg);border:2.5px solid #d93a3a;color:#d93a3a;font-weight:800;font-size:15px;padding:4px 10px;border-radius:6px;opacity:.85}
+.doc-run ol{list-style:none;padding:0;margin:0}.doc-run li{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #f0f0f2}
+.doc-run li i{width:26px;height:26px;border-radius:50%;background:#1c1c1e;color:#fff;font-style:normal;font-weight:700;display:grid;place-items:center;flex:none}
+.doc-run li div{flex:1;display:flex;flex-direction:column}.doc-run li small{color:#6e6e73;font-size:11.5px}.doc-run li em{font-style:normal;font-weight:700;color:#0a84ff}
+.doc-memo{margin:14px 0 0;background:#fff7d6;border-radius:8px;padding:9px 11px;font-size:12.5px}
+.doc-recipe ul,.doc-recipe ol{margin:0;padding-left:18px}.doc-recipe li{padding:2px 0}
+/* tile thumbnails: the page itself, shrunk */
+.detail-file-thumbnail.docthumb{padding:0!important;background:#fff}
+.doc-mini{display:block;width:300px;transform:scale(.2);transform-origin:0 0;padding:18px 16px;font:13px/1.55 -apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif;color:#1c1c1e;pointer-events:none}
+.doc-mini h2{font-size:20px;font-weight:800;margin:2px 0}.doc-mini .doc-qr{width:120px;height:120px}
+/* file preview: the back button was a white circle with an invisible arrow */
+.detail-file-preview button.left{background:rgba(120,120,128,.32)!important;color:#fff!important}
+.detail-file-preview button.left svg{stroke:#fff!important;fill:none!important;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.doc-qr,.doc-qr *{stroke:none!important}
+.doc-stamp{top:46px!important;bottom:auto!important;right:0!important}
+/* picture files open whole (the 4-cut strip was cropped at the sides) */
+.st-file-image .photo-fill{display:flex;align-items:center;justify-content:center;background:transparent!important}
+.st-file-image .photo-fill img{object-fit:contain!important;width:100%!important;height:100%!important}
+/* notification centre buttons measured on a real iPhone (÷2.5): 53px across, centre 73px above the bottom edge and 68px in from the sides */
+.glass .nc-sheet .lock-controls.nc-controls{bottom:46px!important;padding:0 41px!important}
+.glass .nc-sheet .lock-controls.nc-controls .round-control{width:53px!important;height:53px!important}
+.glass .nc-sheet .lock-controls.nc-controls .system-glyph{width:26px;height:26px}
+/* KakaoTalk: toast after saving a picture */
+.kk-toast{position:absolute;left:50%;bottom:120px;transform:translate(-50%,8px);opacity:0;background:rgba(40,40,40,.92);color:#fff;font-size:13px;padding:9px 16px;border-radius:18px;transition:.2s;z-index:80;white-space:nowrap;pointer-events:none}
+.kk-toast.on{opacity:1;transform:translate(-50%,0)}
+/* App Store: password text visible on the dark sheet; download ring */
+.apple-signin input{color:#111!important;-webkit-text-fill-color:#111;caret-color:#007aff}
+.cp-dl{display:inline-grid;place-items:center;width:30px;height:30px;margin-right:10px}
+.cp-dl svg{width:30px;height:30px;transform:rotate(-90deg)}
+.cp-dl-bg{fill:none;stroke:rgba(120,120,128,.35);stroke-width:2.6}
+.cp-dl-fg{fill:none;stroke:#0a84ff;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:94.25;stroke-dashoffset:calc(94.25 * (1 - var(--p,0)))}
+.cp-dl-stop{fill:#0a84ff}
+.cp-dl.wait svg{animation:cpspin 1s linear infinite}.cp-dl.wait .cp-dl-fg{stroke-dashoffset:70}
+@keyframes cpspin{to{transform:rotate(270deg)}}
+/* device turned sideways: the phone is turned back upright */
+html.rot-ccw .iphone,html.rot-cw .iphone{position:fixed!important;top:0!important;left:0!important;right:auto!important;bottom:auto!important;width:100vh!important;height:100vw!important;transform-origin:top left!important}
+html.rot-ccw .iphone{transform:rotate(-90deg) translateX(-100%)!important}
+html.rot-cw .iphone{transform:rotate(90deg) translateY(-100%)!important}
+/* sideways while a YouTube video plays: the video fills the screen */
+html.yt-land .yt-player{position:fixed!important;inset:0!important;margin:0!important;width:100vw!important;height:100vh!important;aspect-ratio:auto!important;z-index:200}
+html.yt-land .yt-player video{object-fit:contain}
+/* 제안 notification icon */
+.st-suggest-icon{background:none!important;display:inline-block}.st-suggest-icon svg{width:100%;height:100%;display:block;border-radius:22%}
+/* full-screen 제안 after the third suggestion */
+.st-suggest-cover{position:absolute;inset:0;z-index:120;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 34px 40px;background:rgba(0,0,0,.55);backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);opacity:0;transition:opacity .22s}
+.st-suggest-cover.on{opacity:1}
+.st-sc-card{display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff;text-align:center}
+.st-sc-card .app-icon{width:72px;height:72px}.st-sc-card b{font-size:15px;font-weight:600;color:rgba(255,255,255,.7);letter-spacing:.5px}
+.st-sc-card p{margin:0;font-size:24px;font-weight:700;line-height:1.35}
+.st-sc-ok{position:absolute;left:24px;right:24px;bottom:54px;height:52px;border:0;border-radius:26px;background:#fff;color:#111;font-size:17px;font-weight:700}
+/* X: profile pictures stay round (a reply row stretched mine to 40×51) */
+.x-avatar{aspect-ratio:1/1!important;align-self:flex-start!important;flex-shrink:0!important;height:auto}
+.x-avatar>.avatar{width:100%!important;height:100%!important;border-radius:50%}
+.st-safari-clean .detail-safari-content{min-height:60vh}
+.sum-inline-input{width:100%;border:0;background:transparent;resize:none;outline:none;font:inherit;color:inherit;padding:0;margin:0;line-height:inherit;overflow:hidden}
+/* turned back upright on a phone held sideways: the screen fills the phone like in portrait — no desktop bezel or rounded frame
+   (the full-screen rules are for max-width 600px, which a sideways phone is wider than) */
+html.rot-ccw body,html.rot-cw body{padding:0!important;background:#000!important;position:fixed!important;inset:0!important;overflow:hidden!important}
+html.rot-ccw .iphone,html.rot-cw .iphone{border:0!important;border-radius:0!important;padding:0!important;margin:0!important;box-shadow:none!important;background:#000!important;max-height:none!important;min-height:0!important}
+html.rot-ccw .iphone::before,html.rot-ccw .iphone::after,html.rot-cw .iphone::before,html.rot-cw .iphone::after{display:none!important}
+html.rot-ccw .glass,html.rot-cw .glass{border-radius:0!important;width:100%!important;height:100%!important}
+
+.cr-sec .cr-anon{font-size:13px;line-height:1.5;opacity:.65;margin:14px 0 0}
+@media(max-height:720px){.cr-track h2{margin-bottom:18px}.cr-track .cr-sec{margin-bottom:18px}.cr-track .cr-name.sm{margin-bottom:3px}.cr-track .cr-thanks{margin-top:20px!important}}
+
+.ec-page{position:absolute;inset:0;z-index:97;background:#0c0c0e;color:#fff;display:flex;flex-direction:column;padding-top:var(--status-height,59px)}
+.ec-page header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:8px 16px 12px;border-bottom:.5px solid #ffffff1f}
+.ec-page h2{margin:0;font-size:17px;font-weight:700}.ec-page header span{justify-self:end;font-size:14px;color:#8e8e93;font-variant-numeric:tabular-nums}
+.ec-close{justify-self:start;background:none;border:0;color:#0a84ff;font-size:16px;padding:6px 0}
+.ec-page ul{flex:1;min-height:0;overflow-y:auto;list-style:none;margin:0;padding:10px 16px;display:flex;flex-direction:column;gap:8px}
+.ec-row{padding:13px 15px;border-radius:14px;background:color-mix(in srgb,var(--end) 13%,#1c1c1e)}
+.ec-kind{display:inline-block;margin-bottom:6px;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;color:var(--end);background:color-mix(in srgb,var(--end) 20%,transparent)}
+.ec-row b{display:block;font-size:16px;font-weight:700;word-break:keep-all}.ec-row p{margin:4px 0 0;font-size:13px;line-height:1.5;color:#c7c7cc;word-break:keep-all}
+.ec-locked{background:#161618}.ec-locked b{color:#636366;letter-spacing:2px}
+.ec-foot{padding:10px 16px calc(34px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px;border-top:.5px solid #ffffff1f}
+.ec-foot p{margin:0 0 2px;font-size:13px;line-height:1.5;color:#c7c7cc;text-align:center;word-break:keep-all}
+.ec-again{height:46px;border:0;border-radius:14px;background:#ffffff1f;color:#fff;font-size:15px;font-weight:600}.ec-cancel{height:40px;border:0;background:none;color:#8e8e93;font-size:14px}
+.glass:has(.ec-page) #status{z-index:98;background:transparent!important;color:#fff!important}
+
+.ext-app{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;height:100%;background:#fff;color:#111}.ext-app .app-icon{width:84px;height:84px}.ext-app h1{margin:0;font-size:22px;font-weight:700}.ext-open{margin-top:10px;padding:12px 26px;border:0;border-radius:14px;background:#0a84ff;color:#fff;font-size:15px;font-weight:600}
+.home-indicator span{box-shadow:0 0 0 1px rgba(120,120,120,.55)}
+
+/* 정보 삭제 및 탈퇴 */
+.erase-page{padding:6px 18px calc(40px + env(safe-area-inset-bottom,0px));color:#f5f5f7;font-size:14px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+.erase-page p{margin:0 0 12px;color:#c7c7cc}.erase-page .erase-lead{font-size:17px;font-weight:700;color:#ff453a}
+.erase-page h3{margin:20px 0 8px;font-size:14px;font-weight:700;color:#f5f5f7}.erase-page ul{margin:0;padding-left:18px;color:#c7c7cc}.erase-page li{margin-bottom:6px}
+.erase-page .onb-type{margin:24px 0 14px}.erase-page .onb-type>span{color:#8e8e93}.erase-page .onb-type em{color:#f5f5f7}.erase-page .onb-type input{background:#1c1c1e;color:#fff;border-color:#3a3a3c}.erase-page .onb-type input.ok{border-color:#34c759}
+.erase-page .erase-error{color:#ff453a}.erase-btn{width:100%;height:50px;border:0;border-radius:14px;background:#ff453a;color:#fff;font-size:16px;font-weight:700}.erase-btn:disabled{background:#3a3a3c;color:#8e8e93}
+
+/* 개발자의 서버비 N/1 해주기 */
+.sp-page{position:absolute;inset:0;z-index:99;background:#0c0c0e;color:#fff;display:flex;flex-direction:column;padding-top:var(--status-height,59px)}
+.sp-page header{display:flex;padding:8px 16px 12px}.sp-body{flex:1;min-height:0;overflow-y:auto;padding:8px 24px calc(34px + env(safe-area-inset-bottom,0px));text-align:center;word-break:keep-all;overflow-wrap:anywhere}
+.sp-body h2{margin:6px 0 16px;font-size:22px;font-weight:700;line-height:1.35}.sp-body p{margin:0 0 6px;font-size:14px;line-height:1.55;color:#c7c7cc}.sp-body .sp-free{font-size:16px;font-weight:700;color:#fff}.sp-body .sp-warn{margin-top:16px;font-weight:700;color:#ff453a}
+.sp-account{display:flex;flex-direction:column;gap:6px;margin:22px 0 0;padding:18px 16px;border-radius:16px;background:#1c1c1e}.sp-account small{font-size:13px;color:#8e8e93}.sp-account b{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.2px;user-select:text;-webkit-user-select:text}.sp-account .ec-again{margin-top:10px}.sp-account em{min-height:18px;font-style:normal;font-size:13px;color:#34c759}
+.glass:has(.sp-page) #status{z-index:100;background:transparent!important;color:#fff!important}
+.st-file-balloon{display:flex!important;align-items:center;gap:10px;padding:10px 12px!important;background:#fff!important;min-width:190px;max-width:220px;text-align:left}
+.st-file-balloon i{flex:none;width:32px;height:40px;border-radius:4px;background:#e5483f;color:#fff;font:700 9px/40px -apple-system,sans-serif;text-align:center;font-style:normal}
+.st-file-balloon b{display:block;font-size:13px;color:#111;word-break:break-all;font-weight:600}
+.st-file-balloon small{display:block;margin-top:2px;font-size:11px;color:#888}
+.doc-draft header{border-bottom:2px solid #1c1c1e;padding-bottom:10px;margin-bottom:6px}
+.doc-draft header em{float:right;font-style:normal;font-size:11px;font-weight:800;color:#d93a3a;border:1.5px solid #d93a3a;border-radius:4px;padding:1px 6px}
+.doc-draft header h2{font-size:17px!important;line-height:1.35;margin-top:6px!important}
+.doc-draft section{border-bottom:1px solid #e5e5ea;padding:2px 0 6px;margin-bottom:12px}
+.doc-draft .doc-row{padding:4px 0;font-size:12px}
+.doc-draft article p{margin:0 0 9px;font-size:13px;line-height:1.65}
+.doc-draft .doc-ok{display:flex;justify-content:flex-end;align-items:center;gap:8px;font-size:11.5px;color:#6e6e73;margin-top:6px}
+.doc-draft .doc-ok b{color:#1a7f37;border:1.5px solid #1a7f37;border-radius:4px;padding:0 6px;font-size:11px}
+.doc-redact{color:#1c1c1e;background:#1c1c1e;border-radius:2px;letter-spacing:-1px}
+.st-end-warn{margin:2px 0 4px;color:#d4d4d8;font-size:13.5px;line-height:1.5;text-align:center}
+.st-sent-shot{display:block;position:relative;overflow:hidden;border-radius:12px;background:#000;max-width:100%}
+.st-chat-photo{display:block;padding:0;border:0;background:none;cursor:pointer}
+.st-pick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;max-height:52vh;overflow-y:auto;margin:6px 0 10px}
+.st-pick-grid button{position:relative;aspect-ratio:1;overflow:hidden;padding:0;border:0;background:#222;cursor:pointer}
+.st-pick-grid img{width:100%;height:100%;object-fit:cover}
+.ss-grid [data-a="ss-pick-shot"]{position:relative;overflow:hidden}
+.x-shot{overflow:hidden;border-radius:16px}
+.ig-deact-login{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:100%;padding:40px 28px;text-align:center}
+.ig-deact-login .ig-deact-mark{width:170px;height:46px;margin:0 0 22px}
+.ig-deact-login .ig-avatar,.ig-deact-login img{width:86px;height:86px}
+.ig-deact-login b{font-size:16px;font-weight:600}
+.ig-deact-primary{width:100%;max-width:300px;height:44px;border:0;border-radius:10px;background:#0095f6;color:#fff;font-size:15px;font-weight:600;cursor:pointer;margin-top:6px}
+.ig-deact-link{border:0;background:none;color:#0095f6;font-size:14px;font-weight:600;padding:8px;cursor:pointer}
+.ig-deact-sheet{padding:4px 18px 18px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.ig-deact-sheet p{margin:0;font-size:14px;align-self:flex-start}
+.ig-deact-sheet .ig-deact-link{color:inherit;font-weight:500}
+/* rights notice under the credits: small and quiet */
+.cr-sec.cr-rights{margin-top:28px}.cr-sec.cr-rights p{font-size:12.5px;line-height:1.55;opacity:.7;margin:6px 0 0}
+/* photo picker tiles stay square on iPhone too (Safari ignored aspect-ratio on these buttons in the scrolling grid, so each photo
+   kept its own height and the tiles ran over each other): the square comes from padding, the picture fills it absolutely */
+.st-pick-grid{align-items:start}
+.st-pick-grid>button{display:block!important;width:100%!important;height:0!important;min-height:0!important;padding:0 0 100%!important;margin:0!important;aspect-ratio:auto!important;overflow:hidden!important;border-radius:0!important}
+.st-pick-grid>button>img,.st-pick-grid>button>.photo-fill{position:absolute!important;inset:0;width:100%!important;height:100%!important;object-fit:cover;display:block}

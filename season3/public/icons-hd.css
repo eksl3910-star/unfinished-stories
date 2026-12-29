@@ -1,0 +1,28 @@
+/* app icons: one sharp 256px image per app (the shared atlas blurred them and let the next icon's edge show as a coloured line); Settings and App Store are vector */
+.app-icon.native-image.icon-atlas[data-app-id]{background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}
+.app-icon.native-image.icon-atlas[data-app-id="calculator"]{background:url('assets/icons/hd/calculator.webp') center/cover no-repeat!important}
+/* Calendar: the live day and date are drawn on top, so the base is blank */
+.app-icon.native-image.icon-atlas[data-app-id="calendar"]{background:linear-gradient(#fff,#f3f3f5)!important}
+.app-icon.native-image.icon-atlas[data-app-id="camera"]{background:url('assets/icons/hd/camera.webp') center/cover no-repeat!important}
+.app-icon.native-image.icon-atlas[data-app-id="chatgpt"]{background:url('assets/icons/hd/chatgpt.webp') center/cover no-repeat!important}
+.app-icon.native-image.icon-atlas[data-app-id="clock"]{background:url('assets/icons/hd/clock.webp') center/cover no-repeat!important}
+.app-icon.native-image.icon-atlas[data-app-id="eats"]{background:url('assets/icons/hd/eats.webp') center/cover no-repeat!important}
+.app-icon.native-image.icon-atlas[data-app-id="files"]{background:url('assets/icons/hd/files.webp') center/cover no-repeat!important}
+.app-icon.native-image.icon-atlas[data-app-id="findmy"]{background:url('assets/icons/hd/findmy.webp') center/cover no-repeat!important}
+.app-icon.native-image.icon-atlas[data-app-id="instagram"]{background:url('assets/icons/hd/instagram.webp') center/cover no-repeat!important}
+.app-icon.native-image.icon-atlas[data-app-id="kakao"]{background:url('assets/icons/hd/kakao.webp') center/cover no-repeat!important}
+.app-icon.native-image.icon-atlas[data-app-id="meitu"]{background:url('assets/icons/hd/meitu.webp') center/cover no-repeat!important}
+.app-icon.native-image.icon-atlas[data-app-id="messages"]{background:url('assets/icons/hd/messages.webp') center/cover no-repeat!important}
+.app-icon.native-image.icon-atlas[data-app-id="music"]{background:url('assets/icons/hd/music.webp') center/cover no-repeat!important}
+.app-icon.native-image.icon-atlas[data-app-id="notes"]{background:url('assets/icons/hd/notes.webp') center/cover no-repeat!important}
+.app-icon.native-image.icon-atlas[data-app-id="phone"]{background:url('assets/icons/hd/phone.webp') center/cover no-repeat!important}
+.app-icon.native-image.icon-atlas[data-app-id="photos"]{background:url('assets/icons/hd/photos.webp') center/cover no-repeat!important}
+.app-icon.native-image.icon-atlas[data-app-id="postype"]{background:url('assets/icons/hd/postype.webp') center/cover no-repeat!important}
+.app-icon.native-image.icon-atlas[data-app-id="safari"]{background:url('assets/icons/hd/safari.webp') center/cover no-repeat!important}
+.app-icon.native-image.icon-atlas[data-app-id="sumone"]{background:url('assets/icons/hd/sumone.webp') center/cover no-repeat!important}
+.app-icon.native-image.icon-atlas[data-app-id="weather"]{background:url('assets/icons/hd/weather.webp') center/cover no-repeat!important}
+.app-icon.native-image.icon-atlas[data-app-id="weverse"]{background:url('assets/icons/hd/weverse.webp') center/cover no-repeat!important}
+.app-icon.native-image.icon-atlas[data-app-id="x"]{background:url('assets/icons/hd/x.webp') center/cover no-repeat!important}
+.app-icon.native-image.icon-atlas[data-app-id="youtube"]{background:url('assets/icons/hd/youtube.webp') center/cover no-repeat!important}
+.app-icon.native-image.icon-atlas[data-app-id="settings"]{background:url('assets/icons/hd/settings.svg?v=3') center/cover no-repeat!important}
+.app-icon.native-image.icon-atlas[data-app-id="appstore"]{background:url('assets/icons/hd/appstore.svg') center/cover no-repeat!important}

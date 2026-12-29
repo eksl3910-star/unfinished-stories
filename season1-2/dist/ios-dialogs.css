@@ -1,0 +1,25 @@
+/* iOS 26 alert + floating glass sheet (applied by ios-dialogs.js) */
+.overlay.ios-alert-host{justify-content:center;align-items:center;background:#0005;-webkit-backdrop-filter:none;backdrop-filter:none}
+.overlay.ios-alert-host .ios-alert{width:min(300px,82%);border-radius:34px;padding:22px 20px 16px;background:rgba(246,246,248,.86);-webkit-backdrop-filter:blur(40px) saturate(1.8);backdrop-filter:blur(40px) saturate(1.8);box-shadow:0 20px 60px #0004,inset 0 0 0 .5px #fff8;color:#000;text-align:center;animation:ios-alert-in .28s cubic-bezier(.2,1.3,.4,1)}
+.ios-alert h2{font-size:17px;font-weight:650;margin:0 0 6px;color:inherit}
+.ios-alert p{font-size:14px;line-height:1.35;margin:0 0 4px;color:inherit;opacity:.85}
+.ios-alert-buttons{display:flex;gap:10px;margin-top:18px}
+.ios-alert-buttons.stack{flex-direction:column}
+.ios-alert-buttons button{flex:1;width:auto!important;height:48px;padding:0 12px!important;border:0!important;border-radius:24px;background:rgba(120,120,128,.16)!important;color:#000!important;font-size:17px!important;font-weight:500}
+.ios-alert-buttons button:last-child:not(:only-child),.ios-alert-buttons button.native-button{background:#0a84ff!important;color:#fff!important;font-weight:600}
+.ios-alert-buttons button[data-a*="delete"],.ios-alert-buttons button[data-a*="reset"],.ios-alert-buttons button[data-a*="remove"],.ios-alert-buttons button[data-a*="trash"]{background:#ff3b30!important;color:#fff!important}
+.ios-alert.dark{background:rgba(44,44,48,.88);color:#fff}
+.ios-alert.dark .ios-alert-buttons button{background:rgba(120,120,128,.32)!important;color:#fff!important}
+@keyframes ios-alert-in{from{opacity:0;transform:scale(1.12)}}
+.overlay.ios-sheet-host{justify-content:flex-end;background:#0003}
+.overlay.ios-sheet-host .ios-sheet{margin:0 8px 8px;border-radius:38px;padding:14px 18px 22px;background:rgba(246,246,248,.9);-webkit-backdrop-filter:blur(40px) saturate(1.8);backdrop-filter:blur(40px) saturate(1.8);box-shadow:0 10px 50px #0003,inset 0 0 0 .5px #fff8;animation:ios-sheet-in .38s cubic-bezier(.2,.9,.25,1)}
+.overlay.ios-sheet-host .ios-sheet.dark{background:rgba(30,30,32,.92);color:#f5f5f7}
+.ios-sheet:before{display:none!important}
+.ios-sheet-head{position:relative;display:flex;align-items:center;justify-content:center;min-height:44px;margin-bottom:12px}
+.ios-sheet-head h2{margin:0!important;font-size:17px!important;font-weight:650;text-align:center;padding:0 52px}
+.ios-sheet-x{position:absolute!important;right:0;top:0;width:44px!important;height:44px;padding:0!important;border-radius:50%!important;background:rgba(120,120,128,.16)!important;color:#000!important;display:grid;place-items:center}
+.ios-sheet-x svg{width:16px;height:16px}
+.ios-sheet-x.done{background:#0a84ff!important;color:#fff!important}
+.ios-sheet.dark .ios-sheet-x:not(.done){background:rgba(120,120,128,.32)!important;color:#fff!important}
+.ios-sheet .cancel:not(.ios-sheet-x){border-radius:24px;background:rgba(120,120,128,.14);margin-top:12px;font-weight:600}
+@keyframes ios-sheet-in{from{transform:translateY(100%)}}

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json",
+  "name": "calculator-s3",
+  "main": "worker/index.js",
+  // 로컬 wrangler 4.85 런타임이 지원하는 가장 최신 날짜
+  "compatibility_date": "2026-05-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+
+  // LAUNCH_AT  0시 알림을 보내는 시각(KST 2026-12-25 00:00). LOCAL_DATE 는 해외 사용자의 "현지 0시" 날짜.
+  // PLAY_AT    게임을 여는 시각. 비워 두면 계속 잠김(가배포: 캘린더까지만). 열 때 "2026-12-25T11:00:00Z" 처럼 적고 다시 배포한다.
+  // 로컬 테스트는 .dev.vars 에서 덮어쓴다.
+  "vars": {
+    "LAUNCH_AT": "2026-12-24T15:00:00Z",
+    "PLAY_AT": "2026-12-24T15:00:00Z",
+    "LOCAL_DATE": "2026-12-25",
+    "VAPID_SUBJECT": "https://calculator-s3.example.workers.dev"
+  },
+  // npx wrangler d1 create calculator-s3 로 만든 뒤 나온 database_id 를 적는다.
+  "d1_databases": [
+    { "binding": "DB", "database_name": "calculator-s3", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }
+  ],
+
+  // 자기 도메인에 붙이려면 여기에 "routes" 를 적는다.
+
+  // public 을 dist/calendar 아래로 놓는다(tools/build.mjs). 고치는 곳은 public.
+  "build": { "command": "node tools/build.mjs", "watch_dir": "public" },
+
+  // 0시 동시 발송: 크론이 대상 행을 묶어 큐에 넣고, 컨슈머가 실제 Web Push 를 보낸다 (유료 플랜).
+  "queues": {
+    "producers": [ { "binding": "PUSHQ", "queue": "calculator-s3-push" } ],
+    "consumers": [ { "queue": "calculator-s3-push", "max_batch_size": 1, "max_batch_timeout": 0, "max_retries": 2 } ]
+  },
+  // 관리자 집계 페이지의 비밀번호를 시즌2 관리자 페이지와 같이 쓴다(worker/stats.js)
+  "services": [ { "binding": "STORIES", "service": "three-unfinished-stories" } ],
+  "triggers": { "crons": ["* * * * *"] },
+
+  "ratelimits": [
+    { "name": "SUB_LIMITER",  "namespace_id": "3920", "simple": { "limit": 10, "period": 60 } },
+    { "name": "TEST_LIMITER", "namespace_id": "3921", "simple": { "limit": 3,  "period": 60 } },
+    { "name": "ARM_LIMITER",  "namespace_id": "3922", "simple": { "limit": 30, "period": 60 } },
+    { "name": "ACCT_LIMITER", "namespace_id": "3923", "simple": { "limit": 15, "period": 60 } },
+    { "name": "VISIT_LIMITER", "namespace_id": "3924", "simple": { "limit": 200, "period": 60 } }
+  ],
+
+  // /api 와 /story(0시 전 잠금)만 Worker 가 먼저 받는다. 나머지는 정적 파일 그대로.
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/calendar/api/*", "/calendar/story/*", "/calendar/*.mp4", "/calendar/*.m4a", "/calendar/*.mp3"]
+  }
+}

@@ -1,0 +1,14 @@
+/
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/app.*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/*
+  Cache-Control: public, max-age=86400
+/:s/a/*
+  Cache-Control: public, max-age=86400
+/:s/g.*
+  Cache-Control: public, max-age=31536000, immutable
+/season2.json
+  Cache-Control: no-store

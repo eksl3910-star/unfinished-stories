@@ -1,0 +1,47 @@
+/* A continuous full-screen backdrop; only foreground layers move. */
+.glass{--status-height:59px;contain:layout paint}.wallpaper{transition:filter .25s,transform .25s;will-change:auto}
+.glass[data-surface="opaque"] .wallpaper{visibility:hidden}.glass[data-surface="passcode"] .wallpaper{filter:blur(24px) saturate(1.15);transform:scale(1.14)}
+.glass[data-surface="passcode"] .screen,.glass[data-surface="wallpaper"] .screen{background:transparent!important}
+.passcode-page{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.screen>.app-page{animation:none}
+.motion-outgoing{position:absolute!important;top:var(--motion-top,var(--status-height));bottom:0;left:0;right:0;height:auto!important;margin:0!important;z-index:1;pointer-events:none!important;overflow:hidden!important;will-change:transform;animation:none!important}
+.motion-incoming{position:relative;z-index:2;will-change:transform;animation:none!important}
+.screen[data-transition="back"]>.motion-outgoing{z-index:3}
+.screen[data-transition="forward"]>.motion-incoming{box-shadow:-8px 0 22px #0002}
+.screen[data-transition="back"]>.motion-outgoing{box-shadow:-8px 0 22px #0002}
+.screen>.motion-outgoing .ios-settings-scroll{scroll-behavior:auto}.screen>.motion-outgoing *{pointer-events:none!important}
+.folder-icon{backdrop-filter:none;-webkit-backdrop-filter:none}.folder-open-overlay{backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.folder-panel{backdrop-filter:none;-webkit-backdrop-filter:none}.app-library{backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.app-library .library-tile{backdrop-filter:none;-webkit-backdrop-filter:none}.today-view{backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.today-view .today-suggestions,.today-view .today-shortcuts{backdrop-filter:none;-webkit-backdrop-filter:none}
+.spotlight-overlay{backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}.behind-switcher{filter:brightness(.75);transition:transform .25s,opacity .25s}.recent-scale *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.recent-card{transition:opacity .2s,translate .2s}.recent-card[data-swiping="yes"]{transition:none}.recent-card.recent-dismiss{transition:opacity .2s,translate .2s}
+.gesture-active .screen>div{will-change:transform,opacity}.apple-account:after{display:none}.ios-row:disabled{opacity:.4;cursor:default}.signal .signal-disabled{display:none}
+.app-permissions-title h2{margin:0}.ios-settings-scroll{scrollbar-width:none}.ios-settings-scroll::-webkit-scrollbar{display:none}
+@media(prefers-reduced-motion:reduce){.wallpaper,.behind-switcher,.recent-card{transition:none!important}}
+
+.signal.airplane-mode>svg:first-child{display:none}.signal.wifi-off>svg:nth-child(2){display:none}.signal.airplane-mode:before{content:"✈";font-size:16px;line-height:1}
+
+.widget-home{overflow:hidden;padding:23px 22px 27px}.widget-home .page-dots{margin-top:auto}.widget-home .widget{backdrop-filter:none;-webkit-backdrop-filter:none}.widget-home .cal-widget{background:#ffffffe5}.widget-home .dock{margin-bottom:1px}.widget-home .weather-widget{background:linear-gradient(140deg,#2a609ee8,#7ba3d3e8)}.widget-home .widgets{margin-bottom:27px;gap:16px}
+
+.glass[data-surface="opaque"]>.screen{background:transparent!important}.glass[data-gradient="true"]>.screen>div:not(.motion-outgoing){background:transparent!important}
+
+/* Neighbouring pages share a single horizontal track. The dock stays in place. */
+.launcher-stage{position:absolute;left:0;right:0;top:59px;bottom:0;z-index:0;overflow:hidden;visibility:hidden;touch-action:pan-y;contain:layout paint}
+.launcher-viewport{position:absolute;inset:0;overflow:hidden}.launcher-track{display:flex;width:100%;height:100%;will-change:transform;touch-action:pan-y}
+.launcher-slot{flex:0 0 100%;width:100%;height:100%;min-width:0;overflow:hidden;visibility:hidden;contain:layout paint}
+.launcher-slot .folder-home,.launcher-slot .widget-home{padding-bottom:170px!important}.launcher-slot .app-library,.launcher-slot .today-view{backdrop-filter:none;-webkit-backdrop-filter:none;background:#53657b30}
+.launcher-footer{position:absolute;left:22px;right:22px;bottom:27px;display:flex;flex-direction:column;align-items:stretch;z-index:2;will-change:transform}
+.launcher-footer>.page-dots{margin:0 auto 12px;padding-top:0}.launcher-footer>.home-search{margin:0 auto 18px}.launcher-footer>.dock{margin-bottom:0}
+.screen{z-index:1}.screen.launcher-visible{pointer-events:none!important;background:transparent!important}.screen.launcher-visible:empty{background:transparent!important}
+.spatial-closing{position:absolute!important;top:59px;bottom:0;left:0;right:0;height:auto!important;z-index:24;pointer-events:none!important;overflow:hidden;will-change:transform;transform-origin:0 0}
+.pin-keypad button{transition:background-color .07s,transform .07s;touch-action:manipulation}.pin-keypad button:active{transform:scale(.93);background-color:#ffffffa6!important;box-shadow:inset 0 1px 5px #ffffff70}
+.round-control[data-a="lock-camera"]{transition:transform .16s,background-color .16s,color .16s;touch-action:none}
+.round-control.camera-holding{transform:scale(1.35);background:#eee9f5bf;color:#fff}.round-control.camera-held{transform:scale(1.5);background:#f1edf8e8;color:#fff}
+@media(max-width:600px){.launcher-footer{left:27px;right:27px;bottom:27px}.launcher-slot .folder-home,.launcher-slot .widget-home{padding-bottom:174px!important}}
+@media(prefers-reduced-motion:reduce){.pin-keypad button,.round-control[data-a="lock-camera"]{transition:none}}
+
+.launcher-stage[hidden]{display:none!important}
+
+.spatial-closing{animation:none!important;opacity:1}
+
+.glass>.spatial-icon{position:absolute!important;left:0!important;top:0!important;margin:0;z-index:25;pointer-events:none;transform-origin:0 0;will-change:transform,opacity}
