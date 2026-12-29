@@ -1,5 +1,7 @@
 # unfinished-stories
 
+✦･━━━ **※ 이 글은 AI(클로드)가 작성했어요 ※** ━━━･✦
+
 브라우저 안에서 가상의 휴대폰을 쓰면서 진행하는 인터랙티브 이야기입니다. 프레임워크 없이 순수 JavaScript·CSS로 만들었고 Cloudflare Workers에서 돌아갑니다.
 
 | 폴더 | 내용 |
