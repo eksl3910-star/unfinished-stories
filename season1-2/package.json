@@ -1,7 +1,7 @@
 {
   "name": "unfinished-stories-season1-2",
   "private": true,
-  "license": "MIT-0",
+  "license": "MIT",
   "scripts": {
     "build": "node build.cjs",
     "dev": "npx wrangler dev",
