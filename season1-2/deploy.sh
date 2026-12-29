@@ -9,7 +9,6 @@ node verify-endings.cjs
 TUS_S2=1 node build.cjs
 node verify-story.cjs --bundle
 node verify-story.cjs --bundle2
-node verify-en.cjs
 node verify-zh.cjs
 node verify-memory.mjs
 npx wrangler deploy

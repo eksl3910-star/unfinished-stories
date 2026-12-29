@@ -27,7 +27,7 @@ function stNewsPosted(stamp){
 }
 function stNewsRights(outlet,spaced=false){
  const label=window.TUS_STORY===2&&({ja:'대사 5488','zh-CN':'대사 5489',en:'대사 5490'})[I18N.locale];
- return label?'ⓒ '+I18N.t(outlet)+' · '+label:'ⓒ '+outlet+', 무단'+(spaced?' ':'')+'대사 5491';
+ return label?'ⓒ '+I18N.t(outlet)+' · '+label:'ⓒ '+outlet+' · 대사 5491';
 }
 let stSafariStack=[];
 function stSafariPage(inner,title){current='safari';render(`<div class="app-page detail-safari st-safari"><div class="content st-safari-scroll">${inner}</div>${detailSafariBar()}</div>`,'white');const q=$('#safari-query');if(q)q.value=title||'';stBindSafariForm();}
